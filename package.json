@@ -12,8 +12,8 @@
     "demo:webview-run-surface": "node demos/webview-run-surface/demo-run.mjs"
   },
   "devDependencies": {
-    "@dev-centr/mermaid-svg-css-vars": "0.1.2",
-    "@dev-centr/themed-svg": "0.1.1",
+    "@devcentr/mermaid-svg-css-vars": "0.1.2",
+    "@devcentr/themed-svg": "0.1.1",
     "@mermaid-js/mermaid-cli": "11.9.0",
     "@xmldom/xmldom": "0.9.12"
   },

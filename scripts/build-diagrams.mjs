@@ -4,7 +4,7 @@ import { tmpdir } from "node:os"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { DOMParser, XMLSerializer } from "@xmldom/xmldom"
-import { prepareThemedMermaidSvgDualOutput } from "@dev-centr/mermaid-svg-css-vars"
+import { prepareThemedMermaidSvgDualOutput } from "@devcentr/mermaid-svg-css-vars"
 import { diagramNodeIcons, icons } from "../diagrams/node-icons.mjs"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
