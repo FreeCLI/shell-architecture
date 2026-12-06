@@ -8,39 +8,39 @@ ifdef::env-github[]
 ++++
 <a id="readme-top"></a>
 <div align="center">
-<a href="https://github.com/openshellorg/shell-architecture/graphs/contributors"><img src="https://img.shields.io/github/contributors/openshellorg/shell-architecture.svg?style=for-the-badge" alt="Contributors"></a>
-<a href="https://github.com/openshellorg/shell-architecture/network/members"><img src="https://img.shields.io/github/forks/openshellorg/shell-architecture.svg?style=for-the-badge" alt="Forks"></a>
-<a href="https://github.com/openshellorg/shell-architecture/stargazers"><img src="https://img.shields.io/github/stars/openshellorg/shell-architecture.svg?style=for-the-badge" alt="Stars"></a>
-<a href="https://github.com/openshellorg/shell-architecture/issues"><img src="https://img.shields.io/github/issues/openshellorg/shell-architecture.svg?style=for-the-badge" alt="Issues"></a>
-<a href="https://github.com/openshellorg/shell-architecture/blob/main/LICENSE"><img src="https://img.shields.io/github/license/openshellorg/shell-architecture.svg?style=for-the-badge" alt="License"></a>
+<a href="https://github.com/FreeCLI/shell-architecture/graphs/contributors"><img src="https://img.shields.io/github/contributors/FreeCLI/shell-architecture.svg?style=for-the-badge" alt="Contributors"></a>
+<a href="https://github.com/FreeCLI/shell-architecture/network/members"><img src="https://img.shields.io/github/forks/FreeCLI/shell-architecture.svg?style=for-the-badge" alt="Forks"></a>
+<a href="https://github.com/FreeCLI/shell-architecture/stargazers"><img src="https://img.shields.io/github/stars/FreeCLI/shell-architecture.svg?style=for-the-badge" alt="Stars"></a>
+<a href="https://github.com/FreeCLI/shell-architecture/issues"><img src="https://img.shields.io/github/issues/FreeCLI/shell-architecture.svg?style=for-the-badge" alt="Issues"></a>
+<a href="https://github.com/FreeCLI/shell-architecture/blob/main/LICENSE"><img src="https://img.shields.io/github/license/FreeCLI/shell-architecture.svg?style=for-the-badge" alt="License"></a>
 <br />
 <h3 align="center">shell-architecture</h3>
 <p align="center">
-OpenShellOrg thesis: structured shell pipelines, SOS relationship, Nushell advocacy.<br />
-<a href="https://openshellorg.github.io/docs/shell-architecture/">Explore the docs</a><br />
+FreeCLI thesis: structured shell pipelines, SOS relationship, Nushell advocacy.<br />
+<a href="https://docs.freecli.org/shell-architecture/">Explore the docs</a><br />
 <br />
-<a href="https://github.com/openshellorg/shell-architecture/issues">Report Bug</a>
+<a href="https://github.com/FreeCLI/shell-architecture/issues">Report Bug</a>
 &middot;
-<a href="https://github.com/openshellorg/shell-architecture/issues">Request Feature</a>
+<a href="https://github.com/FreeCLI/shell-architecture/issues">Request Feature</a>
 </p>
 </div>
 ++++
 endif::[]
 
 ifndef::env-github[]
-image:https://img.shields.io/github/contributors/openshellorg/shell-architecture.svg?style=for-the-badge[Contributors,link=https://github.com/openshellorg/shell-architecture/graphs/contributors]
-image:https://img.shields.io/github/forks/openshellorg/shell-architecture.svg?style=for-the-badge[Forks,link=https://github.com/openshellorg/shell-architecture/network/members]
-image:https://img.shields.io/github/stars/openshellorg/shell-architecture.svg?style=for-the-badge[Stars,link=https://github.com/openshellorg/shell-architecture/stargazers]
-image:https://img.shields.io/github/issues/openshellorg/shell-architecture.svg?style=for-the-badge[Issues,link=https://github.com/openshellorg/shell-architecture/issues]
-image:https://img.shields.io/github/license/openshellorg/shell-architecture.svg?style=for-the-badge[License,link=https://github.com/openshellorg/shell-architecture/blob/main/LICENSE]
+image:https://img.shields.io/github/contributors/FreeCLI/shell-architecture.svg?style=for-the-badge[Contributors,link=https://github.com/FreeCLI/shell-architecture/graphs/contributors]
+image:https://img.shields.io/github/forks/FreeCLI/shell-architecture.svg?style=for-the-badge[Forks,link=https://github.com/FreeCLI/shell-architecture/network/members]
+image:https://img.shields.io/github/stars/FreeCLI/shell-architecture.svg?style=for-the-badge[Stars,link=https://github.com/FreeCLI/shell-architecture/stargazers]
+image:https://img.shields.io/github/issues/FreeCLI/shell-architecture.svg?style=for-the-badge[Issues,link=https://github.com/FreeCLI/shell-architecture/issues]
+image:https://img.shields.io/github/license/FreeCLI/shell-architecture.svg?style=for-the-badge[License,link=https://github.com/FreeCLI/shell-architecture/blob/main/LICENSE]
 
 = shell-architecture
 
-OpenShellOrg thesis: structured shell pipelines, SOS relationship, Nushell advocacy.
+FreeCLI thesis: structured shell pipelines, SOS relationship, Nushell advocacy.
 
-link:https://openshellorg.github.io/docs/shell-architecture/[Explore the docs] ·
-link:https://github.com/openshellorg/shell-architecture/issues[Report Bug] ·
-link:https://github.com/openshellorg/shell-architecture/issues[Request Feature]
+link:https://docs.freecli.org/shell-architecture/[Explore the docs] ·
+link:https://github.com/FreeCLI/shell-architecture/issues[Report Bug] ·
+link:https://github.com/FreeCLI/shell-architecture/issues[Request Feature]
 endif::[]
 
 ++++
@@ -54,17 +54,17 @@ toc::[]
 
 == About The Project
 
-Standards and explanation for OpenShellOrg's **structured-shell** direction — not a product repo (yet).
+Standards and explanation for FreeCLI's **structured-shell** direction — not a product repo (yet).
 
-Published docs: https://openshellorg.github.io/docs/shell-architecture/
+Published docs: https://docs.freecli.org/shell-architecture/
 
 === Thesis (short)
 
 1. **Structured data pipelines** beat treating stdout as both data and display. We endorse https://www.nushell.sh/[Nushell] as the Unix-centric reference implementation. PowerShell pioneered object pipelines; we recommend Nushell going forward.
 2. **SOS** (flag syntax) and structured shells are *complementary layers* — spelling options consistently does not replace typed pipelines, and vice versa.
-3. **DevCentr** recommends and configures; **OpenShellOrg** standardizes and builds companion tooling.
+3. **DevCentr** recommends and configures; **FreeCLI** standardizes and builds companion tooling.
 4. Future topics include display vs transport decoupling, terminal protocol notes, TUI vs structured stdout, and speculative mixed-fonts research.
-5. **Open Shell in D** — default `oso` mode; Nushell reproduced as `nu` compatibility baseline. See docs/modules/ROOT/pages/open-shell.adoc.
+5. **Plus Shell in D** — default `oso` mode; Nushell reproduced as `nu` compatibility baseline. See docs/modules/ROOT/pages/plush.adoc.
 6. **Env refresh / shell-host** — planned products so stale PATH is a non-issue (especially for Nushell users); see shell-host-and-env-refresh.
 
 ++++
@@ -97,7 +97,7 @@ Antora component under `docs/` (assembled into the org docs site):
 * link:docs/modules/ROOT/pages/layers.adoc[Layers]
 * link:docs/modules/ROOT/pages/sos-and-structured.adoc[SOS and structured shells]
 * link:docs/modules/ROOT/pages/devcentr.adoc[Dev-Centr]
-* link:docs/modules/ROOT/pages/division-of-labor.adoc[DevCentr and OpenShellOrg]
+* link:docs/modules/ROOT/pages/division-of-labor.adoc[DevCentr and FreeCLI]
 * link:docs/modules/ROOT/pages/shell-host-and-env-refresh.adoc[Shell Host and Env Refresh]
 * link:docs/modules/ROOT/pages/stance.adoc[Stance]
 * link:docs/modules/ROOT/pages/future.adoc[Future topics]
@@ -105,15 +105,14 @@ Antora component under `docs/` (assembled into the org docs site):
 === Related projects
 
 * https://github.com/openshellorg/docs[docs] — SOS certification and flag syntax
-* https://github.com/openshellorg/nu-require[nu-require] — require / relaunch under Nushell
-* https://github.com/openshellorg/nu-emit[nu-emit] — emit structured rows from C without hand-JSON
-* https://github.com/openshellorg/project-map[project-map] — project-type + file-role API; `lsgrouped` CLI
-* Planned: `openshellorg/env-refresh`
-* Forked: https://github.com/openshellorg/terminal[`openshellorg/terminal`] (Windows Terminal + env-refresh UX)
+* https://github.com/FreeCLI/nu-require[nu-require] — require / relaunch under Nushell
+* https://github.com/FreeCLI/nu-emit[nu-emit] — emit structured rows from C without hand-JSON
+* https://github.com/FreeCLI/project-map[project-map] — project-type + file-role API; `lsgrouped` CLI
+* Planned: `FreeCLI/env-refresh`
+* Forked: https://github.com/FreeCLI/terminal[`FreeCLI/terminal`] (Windows Terminal + env-refresh UX)
 * https://www.nushell.sh/[Nushell]
-* Public site domain: https://opensh.org/[opensh.org] (`{OSO} Certified - opensh.org`)
+* Public site domain: https://freecli.org/[freecli.org] (`{FreeCLI} Certified - freecli.org`)
 
-**Not** https://github.com/NVIDIA/OpenShell[NVIDIA OpenShell] — that is agent sandboxing.
 
 ++++
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
@@ -127,10 +126,10 @@ MIT — see link:LICENSE[]
 ++++
 == Contact
 
-Open Shell Org — openshell@devcentr.org
+FreeCLI — openshell@devcentr.org
 
-* Project: https://github.com/openshellorg/shell-architecture
-* Site: https://openshellorg.github.io
+* Project: https://github.com/FreeCLI/shell-architecture
+* Site: https://freecli.org/
 
 ++++
 <p align="right">(<a href="#readme-top">back to top</a>)</p>

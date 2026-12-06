@@ -88,7 +88,7 @@ When the user focuses a session in the manager, DevCentr should show **which pro
 
 | **A -- visual pipe**
 | Draw a "pipe" / connector from the manager window edge into the matching grid item / thumbnail edge (spatial flourish).
-| Optional later; high polish cost; can feel noisy on multi-monitor or crowded grids. Cousin idea noted in open-terminal link:https://github.com/openshellorg/open-terminal/blob/main/docs/WINDOW-PIPING.adoc[WINDOW-PIPING.adoc] (prior art NOT FOUND).
+| Optional later; high polish cost; can feel noisy on multi-monitor or crowded grids. Cousin idea noted in open-terminal link:https://github.com/FreeCLI/open-terminal/blob/main/docs/WINDOW-PIPING.adoc[WINDOW-PIPING.adoc] (prior art NOT FOUND).
 
 | **B -- highlight + dull** (preferred default)
 | **Highlight** the thumbnail's containing cell/tab in the DevCentr grid; **dull** other grid items. User swaps focus via the grid (click another project) or via manager tabs.
@@ -153,6 +153,6 @@ image::open-terminal/layout-project-grouped-manager.png[projectGroupedManager wi
 * xref:cli-app-icons.adoc[CLI app icons]
 * xref:open-terminal-host.adoc[open-terminal Host]
 * xref:session-association.adoc[Session association]
-* Product model: link:https://github.com/openshellorg/open-terminal/blob/main/docs/PRODUCT-MODEL.adoc[PRODUCT-MODEL.adoc]
+* Product model: link:https://github.com/FreeCLI/open-terminal/blob/main/docs/PRODUCT-MODEL.adoc[PRODUCT-MODEL.adoc]
 * xref:division-of-labor.adoc[Division of Labor]
 * DevCentr toolchain-advisor / orchestration (consume; do not fork): practitioner docs remain in Dev-Centr

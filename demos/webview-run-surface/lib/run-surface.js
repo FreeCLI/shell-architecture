@@ -1,5 +1,5 @@
 /**
- * OpenShellOrg — webview run surface (companion library sketch)
+ * FreeCLI — webview run surface (companion library sketch)
  * MIT License — same as shell-architecture repo
  *
  * Loads a stable layout shell once; applies append-only ops from a JSONL log.

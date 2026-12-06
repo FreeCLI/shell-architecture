@@ -10,7 +10,7 @@ Curiosity about where a "play the document" engine belongs. You do not need to i
 
 == The cousin
 
-OpenShellOrg cares what happens at `argv[0]`. See xref:entrypoint-dispatch.adoc[Shell pains]: the process you launched should be the right host and version, or it should stop. SOS: flags should not lie. Structured pipelines: stdout should not have to be both a pipe and a canvas.
+FreeCLI cares what happens at `argv[0]`. See xref:entrypoint-dispatch.adoc[Shell pains]: the process you launched should be the right host and version, or it should stop. SOS: flags should not lie. Structured pipelines: stdout should not have to be both a pipe and a canvas.
 
 **PlayTime** is a Dev-Centr engine that *plays* a CentrMark playbook. It detects the host, asks Equivalence Engine to bind an intent to a command, and **spawns argv with no shell** unless the catalog row is honestly a script.
 
@@ -24,7 +24,7 @@ image::playtime-layers.svg[alt="CentrMark book, PlayTime stage, Scriptbook app"]
 
 [cols="1,2", options="header"]
 |===
-| OpenShellOrg concern | PlayTime rhyme
+| FreeCLI concern | PlayTime rhyme
 
 | Do not wrap a program in a lying shell string
 | Install methods are argv. No bash coat, no pwsh coat.
@@ -53,12 +53,12 @@ Moving the kitchen while dinner is on the stove would split the build. The libra
 
 .Aligned, not moved
 [.themed-svg]
-image::playtime-sibling-home.svg[alt="PlayTime in the Dev-Centr workshop; dotted maybe-later path to OpenShellOrg"]
+image::playtime-sibling-home.svg[alt="PlayTime in the Dev-Centr workshop; dotted maybe-later path to FreeCLI"]
 
 Rule of thumb, same as xref:division-of-labor.adoc[division of labor]:
 
 * "What should my team run?" -- Dev-Centr (the book, the waiter, the catalog of *tools*).
-* "What should a runner believe about argv and host identity?" -- OpenShellOrg-shaped. Cross-link. Do not duplicate the engine.
+* "What should a runner believe about argv and host identity?" -- FreeCLI-shaped. Cross-link. Do not duplicate the engine.
 
 If PlayTime ever moves, Host Awareness and argv-spawn should move with it. Equivalence Engine catalogs and the Scriptbook GUI should not.
 

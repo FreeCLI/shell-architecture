@@ -38,15 +38,15 @@ Not a popularity contest — a map for practitioners choosing or integrating she
 
 | Nushell
 | Typed tables/records
-| Unix-centric structured shell — OSO reference implementation
+| Unix-centric structured shell — FreeCLI reference implementation
 
 | PowerShell
 | .NET objects
 | Windows-native; cross-platform pwsh
 
-| Open Shell (`open-shell`)
+| Plus Shell (`plush`)
 | Default `oso` mode + compatibility (`nu`, `bash`, …)
-| Dlang runtime — xref:open-shell.adoc[Open Shell], xref:shell-display-layers.adoc[display layers]
+| Dlang runtime — xref:plush.adoc[Plus Shell], xref:shell-display-layers.adoc[display layers]
 |===
 
 === Hybrid / experimental
@@ -96,16 +96,16 @@ Use these when xref:shell-keybindings.adoc[keybindings] or architecture docs ref
 | stdout-only vs layered overlays
 
 | Syntax modes
-| Single parser vs swappable (Open Shell UNIX vs structured)
+| Single parser vs swappable (Plus Shell UNIX vs structured)
 
 | Help surface
 | man vs `--help` vs prohelp progressive
 |===
 
-== OSO stance
+== FreeCLI stance
 
 * **Recommend Nushell** for structured pipelines — xref:thesis.adoc[thesis]
-* **Open Shell in D** — default OSO mode; Nushell as `nu` mode baseline; contribute upstream when generic
+* **Plus Shell in D** — default oso syntax mode; Nushell as `nu` mode baseline; contribute upstream when generic
 * **Certify CLIs** via SOS regardless of host shell
 
 == Related

@@ -120,8 +120,8 @@ image::open-terminal/session-association.png[Session association demo: session c
 
 == Related
 
-* Host product: link:https://github.com/openshellorg/open-terminal/blob/main/docs/PRODUCT-MODEL.adoc[PRODUCT-MODEL.adoc]
-* Stub types: link:https://github.com/openshellorg/open-terminal/blob/main/source/openterminal/association.d[`association.d`]
+* Host product: link:https://github.com/FreeCLI/open-terminal/blob/main/docs/PRODUCT-MODEL.adoc[PRODUCT-MODEL.adoc]
+* Stub types: link:https://github.com/FreeCLI/open-terminal/blob/main/source/openterminal/association.d[`association.d`]
 * xref:open-terminal-host.adoc[open-terminal Host]
 * xref:devcentr-terminal-manager.adoc[DevCentr terminal manager]
 * xref:cli-app-icons.adoc[CLI app icons]

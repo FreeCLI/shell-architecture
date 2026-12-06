@@ -23,7 +23,7 @@ Users should barely notice the switch except that native host chrome feels more 
 
 [source]
 ----
-probe  →  identify host (WT / OSO terminal / WezTerm / Kitty / Ghostty / VS Code|Cursor / unknown)
+probe  →  identify host (WT / FreeCLI terminal / WezTerm / Kitty / Ghostty / VS Code|Cursor / unknown)
 offer  →  shell advertises TopContextBar capability + widgets (line mode, arrow mode, …)
 accept →  host mounts bar in its chrome; shell binds controls via host protocol
 reject →  shell renders TopContextBar on display-overlay (no stdout pollution)
@@ -34,7 +34,7 @@ reject →  shell renders TopContextBar on display-overlay (no stdout pollution)
 | Step | Detail
 
 | **Probe**
-| Env hints, OSC/CSI queries, host-specific IPC, or OSO / terminal identity contracts (see xref:shell-host-and-env-refresh.adoc[shell host and env refresh]). Unknown → treat as unsupported.
+| Env hints, OSC/CSI queries, host-specific IPC, or FreeCLI / terminal identity contracts (see xref:shell-host-and-env-refresh.adoc[shell host and env refresh]). Unknown → treat as unsupported.
 
 | **Offer**
 | Structured capability record: bar widgets, theme tokens, focus routing. Align with nu-emit / shell-context JSONL style where possible.
@@ -53,11 +53,11 @@ reject →  shell renders TopContextBar on display-overlay (no stdout pollution)
 | Concern | Owner | Notes
 
 | **Host protocol** (accept bar into native chrome)
-| Terminal application — **first-class:** `openshellorg/terminal` fork
+| Terminal application — **first-class:** `FreeCLI/terminal` fork
 | Same fork as env-refresh / shell-host chrome (desync bar, Fix/Insert) — **different widget**, shared host integration surface.
 
 | **Shell overlay fallback**
-| Open Shell runtime (`openshellorg/open-shell`) display-overlay layer
+| Plus Shell runtime (`FreeCLI/plush`) display-overlay layer
 | xref:shell-display-layers.adoc[Display and control layers] — never stdout.
 
 | **Bar state** (line mode, arrow mode, …)
@@ -75,7 +75,7 @@ reject →  shell renders TopContextBar on display-overlay (no stdout pollution)
 |===
 | Host | Expectation (v1) | Fallback
 
-| OpenShellOrg `terminal` fork
+| FreeCLI `terminal` fork
 | **First-class** acceptor of top context bar
 | Overlay only if user disables host chrome
 
@@ -98,7 +98,7 @@ reject →  shell renders TopContextBar on display-overlay (no stdout pollution)
 
 == Relationship to shell-host / env-refresh
 
-xref:shell-host-and-env-refresh.adoc[Shell host and env refresh] already plans host-level chrome on the `openshellorg/terminal` fork (per-tab health, desync bar, Fix/Insert).
+xref:shell-host-and-env-refresh.adoc[Shell host and env refresh] already plans host-level chrome on the `FreeCLI/terminal` fork (per-tab health, desync bar, Fix/Insert).
 **Top context bar negotiation reuses that host relationship** — it is not a second fork or a competing product.
 
 * Env-refresh widgets: path / env health between tabs and shell
@@ -118,7 +118,7 @@ Keep (already planned):
 
 * Polluting stdout or scrollback with the bar frame
 * Hard-coding overlay-only forever
-* Requiring every terminal to implement the protocol before shipping Open Shell (overlay keeps the product usable)
+* Requiring every terminal to implement the protocol before shipping Plus Shell (overlay keeps the product usable)
 
 == Broader toolkit
 
@@ -131,6 +131,6 @@ This page stays focused on the **shell** top context bar.
 * xref:shell-display-layers.adoc[Display and Control Layers]
 * xref:shell-host-and-env-refresh.adoc[Shell Host and Env Refresh]
 * xref:prompt-spatial-layout.adoc[Prompt Spatial Layout]
-* xref:open-shell.adoc[Open Shell]
+* xref:plush.adoc[Plus Shell]
 * xref:prohelp-gutter.adoc[Prohelp and Prompt Gutter]
-* link:https://github.com/openshellorg/terminal-gui-prompts[terminal-gui-prompts]
+* link:https://github.com/FreeCLI/terminal-gui-prompts[terminal-gui-prompts]

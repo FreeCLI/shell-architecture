@@ -23,22 +23,22 @@ This page commits the *product plan*: a **layered shell host** where TUIs render
 ====
 **Do not ship `proshell` as the product name.**
 
-link:https://github.com/openshellorg/prohelp[Prohelp] is intentionally **shell-agnostic** — it installs a `help` wrapper for bash, zsh, fish, Nushell, and PowerShell.
+link:https://github.com/FreeCLI/prohelp[Prohelp] is intentionally **shell-agnostic** — it installs a `help` wrapper for bash, zsh, fish, Nushell, and PowerShell.
 Naming the enhanced shell `proshell` invites the false belief that prohelp only works there, which **shrinks prohelp adoption** and **shrinks shell adoption** at the same time.
 
-Prohelp and the layered shell are **sibling OSO products**, not a bundle.
+Prohelp and the layered shell are **sibling FreeCLI products**, not a bundle.
 ====
 
 [cols="1,2,2"]
 |===
 | Name | Use | Verdict
 
-| *Open Shell* (runtime)
-| User-facing name on opensh.org; the Nushell fork + terminal host experience
+| *Plus Shell* (runtime)
+| User-facing name on freecli.org; the Nushell fork + terminal host experience
 | **Preferred** public name
 
-| `openshellorg/nushell` (fork)
-| Implementation repo — same pattern as `openshellorg/terminal`
+| `FreeCLI/nushell` (fork)
+| Implementation repo — same pattern as `FreeCLI/terminal`
 | **Preferred** engineering home
 
 | *ctxshell* / `shell-context`
@@ -54,11 +54,11 @@ Prohelp and the layered shell are **sibling OSO products**, not a bundle.
 | **Avoid** as product name
 
 | `nu` (upstream binary)
-| When running vanilla Nushell without OSO layers
-| Keep distinct from Open Shell fork
+| When running vanilla Nushell without FreeCLI layers
+| Keep distinct from Plus Shell fork
 |===
 
-Invocation: users can still type `nu` or `open-shell` (TBD); no need for a new four-letter command unless marketing demands it.
+Invocation: users type `plush` (released binary may still be named `open-shell` until the rename release) or `nu` in compatibility mode.
 
 == Layer stack (bottom to top)
 
@@ -162,14 +162,14 @@ This replaces the false choice between shell mode and REPL owns stdin.
 
 == Syntax modes (default + compatibility)
 
-Open Shell (xref:open-shell.adoc[Dlang runtime]) keeps **one session** and swaps **syntax mode** — not separate shell processes.
+Plus Shell (xref:plush.adoc[Dlang runtime]) keeps **one session** and swaps **syntax mode** — not separate shell processes.
 
 [cols="1,2,2", options="header"]
 |===
 | Mode | Accepts | Default?
 
 | *`oso`*
-| Open Shell native syntax, structured pipelines, OSO layers/context
+| Plus Shell native syntax, structured pipelines, FreeCLI layers/context
 | **Yes** — session starts here
 
 | *`nu`*
@@ -193,10 +193,10 @@ Swap without nested PTY:
 * **Keyboard:** `Ctrl+PgUp` / `Ctrl+PgDn` cycle modes
 * Prompt grey token: `mode: oso` / `mode: nu` / `mode: bash`
 
-See xref:open-shell.adoc[Open Shell] for baseline vs default formatting rules.
+See xref:plush.adoc[Plus Shell] for baseline vs default formatting rules.
 
 
-== Reserved always-on chords (OSO defaults)
+== Reserved always-on chords (FreeCLI defaults)
 
 Subject to xref:shell-keybindings.adoc[shell keybindings comparison] — these aim for unused defaults:
 
@@ -245,15 +245,15 @@ Prohelp integrates at the **gutter + context + overlay** layers (see xref:prohel
 * **Manual:** `help` / `?` routes through prohelp for PATH topics
 * **Context token focused** → prohelp scopes help to that namespace; gutter `?` on context row
 
-Prohelp does **not** require Open Shell.
-Open Shell does **not** require prohelp (degraded `help` falls back to man).
+Prohelp does **not** require Plus Shell.
+Plus Shell does **not** require prohelp (degraded `help` falls back to man).
 
 == Repositories
 
 Same fork strategy as xref:persistent-shell-context.adoc[persistent shell context]:
 
-* `openshellorg/open-shell` — Dlang runtime: layers, control plane, paste preview, syntax modes
-* `openshellorg/terminal` — host chrome for toggles and GUI promotion
+* `FreeCLI/plush` — Dlang runtime: layers, control plane, paste preview, syntax modes
+* `FreeCLI/terminal` — host chrome for toggles and GUI promotion
 * HCI Nerdz demo — overlay interaction mockups
 
 

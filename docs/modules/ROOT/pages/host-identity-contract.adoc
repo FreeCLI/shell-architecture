@@ -20,7 +20,7 @@ Dev-Centr calls the framework **Host Awareness** and the struct a **Host Identit
 
 A new OS is first-class when a probe can fill that record. Microsoft will not file a PR. A hobby kernel can ship an os-release-shaped file.
 
-This is an OpenShellOrg-shaped contract (host honesty at the boundary) implemented today inside PlayTime. Canonical page: link:https://github.com/dev-centr/scriptbook/blob/main/spec/host-awareness.adoc[scriptbook Host Awareness].
+This is an FreeCLI-shaped contract (host honesty at the boundary) implemented today inside PlayTime. Canonical page: link:https://github.com/dev-centr/scriptbook/blob/main/spec/host-awareness.adoc[scriptbook Host Awareness].
 
 == Bootstrap is not an intent
 

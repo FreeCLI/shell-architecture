@@ -1,8 +1,8 @@
-# DevX trajectory: structured CLIs, language emit APIs, and agents (from OpenShellOrg / Dev-Centr)
+# DevX trajectory: structured CLIs, language emit APIs, and agents (from FreeCLI / Dev-Centr)
 
 Hi Nushell folks —
 
-I'm Ryan (Open Shell Organization / [Dev-Centr](https://github.com/dev-centr)). We spent the last day actually *backing* Nushell instead of daydreaming about inventing Yet Another Shell. Sharing a trajectory we care about, and asking where upstream wants help vs where companions should stay out of the way.
+I'm Ryan (FreeCLI / [Dev-Centr](https://github.com/dev-centr)). We spent the last day actually *backing* Nushell instead of daydreaming about inventing Yet Another Shell. Sharing a trajectory we care about, and asking where upstream wants help vs where companions should stay out of the way.
 
 ## The short pitch
 
@@ -14,9 +14,9 @@ Nushell already fixed the important part: **tables in the pipeline, render at th
 
 | Repo | Job |
 |------|-----|
-| [openshellorg/nu-require](https://github.com/openshellorg/nu-require) | Nu-tailored CLIs call `validate()` early. If you're not in Nu but `nu` is on PATH → tell the user and **relaunch inside Nu**. If Nu is missing → clear error + homepage (+ optional install hint). |
-| [openshellorg/nu-emit](https://github.com/openshellorg/nu-emit) | C-first library: build a row in memory, emit JSONL correctly. So people stop hand-`fprintf`ing JSON. Later: more languages; plugin-protocol path for folks who need typed *input*. |
-| [openshellorg/shell-architecture](https://github.com/openshellorg/shell-architecture) | Written thesis / layers (SOS flag syntax vs structured I/O vs terminal protocols). |
+| [FreeCLI/nu-require](https://github.com/FreeCLI/nu-require) | Nu-tailored CLIs call `validate()` early. If you're not in Nu but `nu` is on PATH → tell the user and **relaunch inside Nu**. If Nu is missing → clear error + homepage (+ optional install hint). |
+| [FreeCLI/nu-emit](https://github.com/FreeCLI/nu-emit) | C-first library: build a row in memory, emit JSONL correctly. So people stop hand-`fprintf`ing JSON. Later: more languages; plugin-protocol path for folks who need typed *input*. |
+| [FreeCLI/shell-architecture](https://github.com/FreeCLI/shell-architecture) | Written thesis / layers (SOS flag syntax vs structured I/O vs terminal protocols). |
 | [openshellorg/docs](https://github.com/openshellorg/docs) | Separate track: Standardized Operations Syntax (flag consistency / certification). Complementary, not a Nu replacement. |
 
 Dev-Centr docs (in progress locally): recommend Nu on every OS; explain the above; call out the NVIDIA name collision (below).
@@ -65,4 +65,4 @@ Our writeup (Dev-Centr general-knowledge): Nushell vs that stack for agents, plu
 Happy to adjust companions to whatever makes upstream's life easier. Thanks for building the shell we actually want to recommend.
 
 — Ryan  
-https://github.com/openshellorg · https://devcentr.org
+https://github.com/FreeCLI · https://devcentr.org

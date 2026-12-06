@@ -1,6 +1,6 @@
 ﻿= Shell keybindings comparison
 :navtitle: Keybindings Comparison
-:description: Cross-shell default chords — common ground, exceptions, and OSO Open Shell reservations.
+:description: Cross-shell default chords — common ground, exceptions, and Plus Shell reservations.
 
 Living reference. Expand as we verify defaults on bash 5.x, zsh, fish, Nushell, PowerShell 7, and cmd.
 Pair with xref:shell-landscape.adoc[Shell landscape] for shell taxonomy.
@@ -17,8 +17,8 @@ Pair with xref:shell-landscape.adoc[Shell landscape] for shell taxonomy.
 | *Exception*
 | Shell-specific default that breaks the common pattern
 
-| *OSO reserved*
-| Open Shell assigns when default is unused — xref:shell-display-layers.adoc[display layers]
+| *FreeCLI reserved*
+| Plus Shell assigns when default is unused — xref:shell-display-layers.adoc[display layers]
 |===
 
 Corporate-only or terminal-emulator-specific bindings (tmux prefix, IDE capture) are out of scope unless they collide with shell defaults.
@@ -27,7 +27,7 @@ Corporate-only or terminal-emulator-specific bindings (tmux prefix, IDE capture)
 
 [cols="2,1,1,1,1,1,1", options="header"]
 |===
-| Action | bash | zsh | fish | Nushell | pwsh | OSO note
+| Action | bash | zsh | fish | Nushell | pwsh | FreeCLI note
 
 | Beginning of line | `Ctrl+A` | `Ctrl+A` | `Ctrl+A` | `Ctrl+A` / Home | `Home` | Common
 | End of line | `Ctrl+E` | `Ctrl+E` | `Ctrl+E` | `Ctrl+E` / End | `End` | Common
@@ -35,7 +35,7 @@ Corporate-only or terminal-emulator-specific bindings (tmux prefix, IDE capture)
 | Kill to EOL | `Ctrl+K` | `Ctrl+K` | `Ctrl+K` | varies | — | Mostly common
 | Clear screen | `Ctrl+L` | `Ctrl+L` | `Ctrl+L` | `Ctrl+L` | `Clear-Host` | Common
 | Search history | `Ctrl+R` | `Ctrl+R` | `Ctrl+R` | `Ctrl+R` | `F8`/PSReadLine | Common-ish
-| Insert line above (multiline) | `Ctrl+Enter` (terminal) | — | — | no-op (today) | — | OSO reclaims in structured mode
+| Insert line above (multiline) | `Ctrl+Enter` (terminal) | — | — | no-op (today) | — | Plus Shell reclaims in structured mode
 |===
 
 == Process control
@@ -62,13 +62,13 @@ Corporate-only or terminal-emulator-specific bindings (tmux prefix, IDE capture)
 | `Ctrl+` + backtick | Usually unbound at shell level
 |===
 
-Open Shell reservations: xref:shell-display-layers.adoc#_reserved_always_on_chords_oso_defaults[OSO default chords].
+Plus Shell reservations: xref:shell-display-layers.adoc#_reserved_always_on_chords_oso_defaults[FreeCLI default chords].
 
-== Mode and session (OSO Open Shell)
+== Mode and session (Plus Shell)
 
 [cols="2,3", options="header"]
 |===
-| Chord | Open Shell action
+| Chord | Plus Shell action
 
 | `Ctrl+PgUp` / `Ctrl+PgDn` | Cycle UNIX vs structured syntax mode
 | `Ctrl+1` | Mode selector (dropdown / click)
@@ -81,12 +81,12 @@ Open Shell reservations: xref:shell-display-layers.adoc#_reserved_always_on_chor
 == Terminal vs shell
 
 Many `Ctrl+number` chords are captured by **Windows Terminal** (tab switch) or **iTerm2** before they reach the shell.
-Open Shell + shell-host documents host-level passthrough or rebinding — see xref:shell-host-and-env-refresh.adoc[shell-host].
+Plus Shell + shell-host documents host-level passthrough or rebinding — see xref:shell-host-and-env-refresh.adoc[shell-host].
 
 == Contributing
 
 Verify bindings against shipped defaults; cite version in PR.
-Track gaps in https://github.com/openshellorg/shell-architecture/issues[issues].
+Track gaps in https://github.com/FreeCLI/shell-architecture/issues[issues].
 
 == Related
 

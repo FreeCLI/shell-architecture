@@ -12,7 +12,7 @@ Structured shells pass typed tables/records through the pipeline. The shell rend
 * PowerShell pioneered object streams.
 * **Nushell** is the Unix-centric, cross-platform implementation we endorse.
 
-OpenShellOrg's job is not to ship a new shell language. It is to **advocate**, **document**, and **tool** around that model (and certify CLI flag hygiene via SOS).
+FreeCLI's job is not to ship a new shell language. It is to **advocate**, **document**, and **tool** around that model (and certify CLI flag hygiene via SOS).
 
 == Terminal-protocol fix (orthogonal)
 

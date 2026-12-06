@@ -13,7 +13,7 @@
 Terminal scrollback is a poor display layer for long, wide, or structured tool output.
 A **webview** (embedded browser or system webview) gives horizontal scroll, real typography, DOM operations, and tiling — without asking every compiler to ship its own GUI.
 
-This page names an OpenShellOrg **surface**: not a second shell language, not a Scriptbook engine, and not a greenfield product island.
+This page names an FreeCLI **surface**: not a second shell language, not a Scriptbook engine, and not a greenfield product island.
 It is the HTML face of the same thesis as xref:tool-run-diagnostics.adoc[Tool runs and diagnostics] and xref:command-channels.adoc[Command channels]:
 
 * **Transport** stays honest (pipes, fds, log files, bus events).
@@ -29,7 +29,7 @@ The anti-pattern is treating “write bytes somewhere” as “repaint the whole
 * Calling `document.write` for streaming stdout.
 * Replacing the entire `<body>` from a producer on each tick.
 
-The OSO-shaped path:
+The FreeCLI-shaped path:
 
 . A stable **`layout.html`** (or equivalent) is loaded **once** in the webview.
 . A separate **append-only op log** (this demo uses `ops.jsonl`) receives filesystem writes from the CLI, wrapper, or daemon.
@@ -143,7 +143,7 @@ pnpm demo:webview-run-surface
 ----
 
 Then open `http://localhost:3847/`.
-See link:https://github.com/openshellorg/shell-architecture/blob/main/demos/webview-run-surface/README.md[`demos/webview-run-surface/README.md`].
+See link:https://github.com/FreeCLI/shell-architecture/blob/main/demos/webview-run-surface/README.md[`demos/webview-run-surface/README.md`].
 
 Toggle **Flicker contrast mode** only to see why whole-zone `innerHTML` rewrite per op is unsuitable for live runs.
 

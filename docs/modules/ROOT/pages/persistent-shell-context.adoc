@@ -37,14 +37,14 @@ Persistent shell context answers: **who am I acting as, for which app, in this s
 
 == Relationship to HCI Nerdz
 
-OpenShellOrg owns the *protocol*, CLI libraries, and Nushell / terminal implementation.
+FreeCLI owns the *protocol*, CLI libraries, and Nushell / terminal implementation.
 link:https://hci-nerdz.github.io/docs/hci-nerdz/shell-context-chrome.html[HCI Nerdz — Shell context chrome] owns the interaction design: token navigation (left-arrow at prompt start), boxed prompt segments, color theming, dropdown vs typeahead affordances.
 
 Cross-link both ways; do not fork competing essays.
 
 == Prompt layout (line modes)
 
-Open Shell supports **two first-class experimental line modes** (see xref:prompt-spatial-layout.adoc[prompt spatial layout]):
+Plus Shell supports **two first-class experimental line modes** (see xref:prompt-spatial-layout.adoc[prompt spatial layout]):
 
 * **2-line** (preferred default) — all contexts on line 1; gutter (with `▶`) + command on line 2
 * **1-line** — gutter (`▶`) + contexts + command on one row (muscle-memory / compare)
@@ -86,7 +86,7 @@ Do not paint everything one hue; visual hierarchy must distinguish *where* from 
 
 === Context declaration (CLI 胢↙ shell)
 
-When context is missing or invalid, exit non-zero and emit one JSONL row (aligned with link:https://github.com/openshellorg/nu-emit[nu-emit] patterns):
+When context is missing or invalid, exit non-zero and emit one JSONL row (aligned with link:https://github.com/FreeCLI/nu-emit[nu-emit] patterns):
 
 [source,json]
 ----
@@ -126,7 +126,7 @@ Export to child processes as namespaced env vars, e.g. OSO_CTX_GCLOUD_CONFIGURAT
 Context keys may also appear as SOS flags (--context-gcloud-configuration=ftn).
 If provided on the command line, the CLI validates, updates shell session state, and proceeds — *without* treating them as one-shot flags.
 
-Libraries in link:https://github.com/openshellorg/shell-context[shell-context] (planned) reclassify declared context flags out of the ephemeral argv bucket.
+Libraries in link:https://github.com/FreeCLI/shell-context[shell-context] (planned) reclassify declared context flags out of the ephemeral argv bucket.
 
 === stdin / REPL modes
 
@@ -143,13 +143,13 @@ Libraries in link:https://github.com/openshellorg/shell-context[shell-context] (
 |===
 | Repo | Role
 
-| openshellorg/shell-context
+| FreeCLI/shell-context
 | Spec (SDL schema), polyglot libs (C, C++, D, Rust), reference adapters
 
-| openshellorg/open-shell
-| Dlang shell — default OSO mode, compatibility parsers, layers, context
+| FreeCLI/plush
+| Dlang shell — default oso syntax mode, compatibility parsers, layers, context
 
-| openshellorg/terminal (fork)
+| FreeCLI/terminal (fork)
 | Host-level context bar when inline prompt editing needs GUI dropdowns (see xref:shell-host-and-env-refresh.adoc[shell-host])
 
 | HCI-Nerdz/shell-context-demo
@@ -159,22 +159,22 @@ Libraries in link:https://github.com/openshellorg/shell-context[shell-context] (
 | Recommend context setup; reference gcloud / Composio divergence in practitioner docs
 |===
 
-== Open Shell runtime (D)
+== Plus Shell runtime (D)
 
-Primary implementation: xref:open-shell.adoc[Open Shell] in **Dlang**. Default session mode is *Open Shell* syntax; 
-u, ash, and future modes are **compatibility parsers**, not the product default.
+Primary implementation: xref:plush.adoc[Plus Shell] in **Dlang**. Default session mode is *Plus Shell* syntax;
+`nu`, `bash`, and future modes are **compatibility parsers**, not the product default.
 
-Upstream Nushell (Rust) is the **behavioral baseline** for 
-u mode — parity fixtures, display formatting reference — not the runtime for default mode.
+Upstream Nushell (Rust) is the **behavioral baseline** for
+`nu` mode — parity fixtures, display formatting reference — not the runtime for default mode.
 
 == Prohelp integration
 
-link:https://github.com/openshellorg/prohelp[Prohelp] is shell-agnostic — not bundled with Open Shell.
+link:https://github.com/FreeCLI/prohelp[Prohelp] is shell-agnostic — not bundled with Plus Shell.
 See xref:prohelp-gutter.adoc[Prohelp and prompt gutter] for the full integration model.
 
 === Automatic help (input buffer)
 
-When the input buffer matches a prohelp topic (`matchPrefix` / `detectPattern`), Open Shell shows a gutter **`?`** on the display overlay — no `--help` typing required.
+When the input buffer matches a prohelp topic (`matchPrefix` / `detectPattern`), Plus Shell shows a gutter **`?`** on the display overlay — no `--help` typing required.
 This is the primary trust affordance: help appears when the shell recognizes the command.
 
 === Context-scoped help (tokens)
@@ -187,7 +187,7 @@ When the user focuses a context token and invokes help (`?`, gutter button, or b
 When persistent context is visible on its own row, gutter **`?` leads that row** — same overlay rules as the input-line gutter.
 Focused context wins for topic scope; input match controls visibility.
 
-Ship gutter auto-detect in Open Shell first; extend the standalone prohelp wrapper docs afterward.
+Ship gutter auto-detect in Plus Shell first; extend the standalone prohelp wrapper docs afterward.
 
 == Reference adapters (v1 targets)
 
@@ -200,11 +200,11 @@ Ship gutter auto-detect in Open Shell first; extend the standalone prohelp wrapp
 
 * Replacing Composio or OAuth flows — shell context is *session binding*, not credential storage
 * A global cross-machine context sync service
-* Mandating every CLI on day one — certification path via SOS + {OSO} Certified
+* Mandating every CLI on day one — certification path via SOS + {FreeCLI} Certified
 
 == Publication sequence
 
-. *Spec + seed* — this page + private plan seed in openshellorg/project-plans
+. *Spec + seed* — this page + private plan seed in FreeCLI/project-plans
 . *HCI essay + web demo* — interaction chrome, themes, left-arrow token focus
 . *shell-context repo* — SDL schema + C/D lib stub + gcloud adapter sketch
 . *Nushell fork spike* — render one app token + session bind

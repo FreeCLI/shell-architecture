@@ -6,7 +6,7 @@ Write this so someone with no background can follow.
 
 == Why this page exists
 
-xref:host-chrome-negotiation.adoc[Host chrome negotiation] settles **one** affordance: the Open Shell **top context bar**, **inserted** into parent terminal chrome (not hovered over the shell).
+xref:host-chrome-negotiation.adoc[Host chrome negotiation] settles **one** affordance: the Plus Shell **top context bar**, **inserted** into parent terminal chrome (not hovered over the shell).
 
 CLI apps still need a broader toolkit: color pickers, real GUI text editors, file upload with size validation, and similar interactions that benefit from **host-owned GUI** rather than stdout or a full TUI rewrite.
 
@@ -20,7 +20,7 @@ This page is that generalization — a structured **host widget channel**, not a
 
 | **Shell top bar**
 | **Inserted** into host chrome (preferred; never "hover the shell" for this job)
-| Open Shell session
+| Plus Shell session
 | Line mode, arrow/`▶` mode
 
 | **App top bar**
@@ -45,7 +45,7 @@ Hover widgets are a **different kind**: they intentionally float because the int
 
 == Relationship to terminal-gui-prompts
 
-https://github.com/openshellorg/terminal-gui-prompts[`openshellorg/terminal-gui-prompts`] already promotes **confirm** and **text** prompts to native OS dialogs when a desktop is present, while still echoing the question to stdout for pipes/AI.
+https://github.com/FreeCLI/terminal-gui-prompts[`FreeCLI/terminal-gui-prompts`] already promotes **confirm** and **text** prompts to native OS dialogs when a desktop is present, while still echoing the question to stdout for pipes/AI.
 
 That library is the **narrow precursor**:
 
@@ -53,7 +53,7 @@ That library is the **narrow precursor**:
 * *Here:* open-ended **widget types** on a host channel (picker, editor, upload, app chrome strip, …)
 
 Treat terminal-gui-prompts as a **compatible fallback and early adopter path** for simple dialogs, not as the whole product.
-When a capable Open Shell / `openshellorg/terminal` host is present, the same toolkit should prefer the **host widget channel**; otherwise fall back to terminal-gui-prompts, a TUI, or a classic terminal prompt.
+When a capable Plus Shell / `FreeCLI/terminal` host is present, the same toolkit should prefer the **host widget channel**; otherwise fall back to terminal-gui-prompts, a TUI, or a classic terminal prompt.
 
 == Negotiation (capability probe)
 
@@ -91,7 +91,7 @@ reject →  fallback chain (see below)
 | Kind | Typical fallbacks (first available)
 
 | Shell top bar
-| Display-overlay TUI bar inside Open Shell (never stdout) — see xref:shell-display-layers.adoc[display layers]
+| Display-overlay TUI bar inside Plus Shell (never stdout) — see xref:shell-display-layers.adoc[display layers]
 
 | App top bar
 | In-process TUI strip on display-overlay; or omit chrome and use stdout banners only as last resort (discouraged)
@@ -151,7 +151,7 @@ Illustrative only — wire format TBD. One request object per line on a control 
 
 | `shell.topbar` (session)
 | `insert`
-| Owned by Open Shell; see host-chrome-negotiation — not a random CLI request
+| Owned by Plus Shell; see host-chrome-negotiation — not a random CLI request
 
 | `app.topbar`
 | `stack`
@@ -181,7 +181,7 @@ Illustrative only — wire format TBD. One request object per line on a control 
 | Concern | Owner | Notes
 
 | Host protocol + pixel ownership
-| Terminal application — **first-class:** `openshellorg/terminal`
+| Terminal application — **first-class:** `FreeCLI/terminal`
 | Same integration surface as env-refresh and shell top bar
 
 | Widget request API / toolkit bindings
@@ -189,7 +189,7 @@ Illustrative only — wire format TBD. One request object per line on a control 
 | CLIs should not each invent OSC spam
 
 | Overlay / TUI fallback
-| Open Shell runtime display-overlay (xref:shell-display-layers.adoc[display layers])
+| Plus Shell runtime display-overlay (xref:shell-display-layers.adoc[display layers])
 | Never stdout for chrome or modal frames
 
 | Domain result handling
@@ -219,6 +219,6 @@ Illustrative only — wire format TBD. One request object per line on a control 
 * xref:host-chrome-negotiation.adoc[Host chrome negotiation]
 * xref:shell-display-layers.adoc[Display and control layers]
 * xref:shell-host-and-env-refresh.adoc[Shell host and env refresh]
-* xref:open-shell.adoc[Open Shell]
-* link:https://github.com/openshellorg/terminal-gui-prompts[terminal-gui-prompts]
+* xref:plush.adoc[Plus Shell]
+* link:https://github.com/FreeCLI/terminal-gui-prompts[terminal-gui-prompts]
 * link:https://hci-nerdz.github.io/docs/hci-nerdz/shell-layer-chrome.html[Shell layer chrome @ HCI Nerdz]

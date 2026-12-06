@@ -68,13 +68,13 @@ Compilers are different: jargon-heavy, multi-span, not a table. Prefer Tool Run 
 | Per-command channels (`out` / `err` / …) | Keeping streams un-weaved in the host |
 | Tool-run GUI / library / daemon | Compilers, long jobs, agent timelines |
 
-Upstream Nu already leans toward live tables (`table`, `explore`). “Stay interactive in-place after the run” as **default host behavior** is the OSO-shaped extension if it is not fully there yet — see xref:shell-display-layers.adoc[display layers].
+Upstream Nu already leans toward live tables (`table`, `explore`). “Stay interactive in-place after the run” as **default host behavior** is the FreeCLI-shaped extension if it is not fully there yet — see xref:shell-display-layers.adoc[display layers].
 
 == Stakeholders
 
 | Org | Interest |
 |---|---|
-| **OpenShellOrg** | Capture contract, open-terminal / open-shell chrome, channel names |
+| **FreeCLI** | Capture contract, open-terminal / Plus Shell (plush) chrome, channel names |
 | **HCI Nerdz** | Switcher placement, attention, demo mockups |
 | **Dev-Centr** | Agent hosts that mount channel widgets instead of merging buffers |
 

@@ -1,4 +1,4 @@
-= CLI app icons (OpenShellOrg)
+= CLI app icons (FreeCLI)
 :navtitle: CLI App Icons
 :page-audience: builders
 :page-usage-context: architecture
@@ -9,7 +9,7 @@
 
 == Intent
 
-Propose that CLI apps ship **dedicated icon resources** as part of the OpenShellOrg / CLI framework -- not only OS installer branding.
+Propose that CLI apps ship **dedicated icon resources** as part of the FreeCLI / CLI framework -- not only OS installer branding.
 Hosts that need chrome (Open Terminal tab strips, DevCentr grid badges, taskbar overlays) should discover a **stable, package-local** icon without scraping screenshots or inventing per-app hardcodes.
 
 Spec only. No mandatory ship gate in v0.
@@ -99,7 +99,7 @@ Hosts resolve icons in this order (sketch):
 . **`app.icon` in help.sdl** (or equivalent frontmatter on `help.md` / `.adoc` / `.cmk`) for the matched command / package.
 . **Conventional paths** beside help: `assets/icon/app.svg`, `assets/icon/app-32.png`, `<cmd>.icon.svg`.
 . **Package metadata** (dub / npm / cargo / etc.) `icon` / `media.icon` fields when present -- map into the same cache.
-. **SOS / certification catalog** (later): published icon URL or content hash for `{OSO} Certified` packages.
+. **SOS / certification catalog** (later): published icon URL or content hash for `{FreeCLI} Certified` packages.
 . **prohelp** topic cache: if prohelp already loaded the schema for gutter/`?`, reuse its resolved `app.icon` path (no second walk).
 . **Fallback:** generic terminal glyph, shell icon, or argv0 initial.
 
@@ -107,7 +107,7 @@ Do **not** require SOS for icons to work. SOS remains the flag-syntax track (xre
 
 == Certification (optional, later)
 
-`{OSO} Certified` (or SOS track extensions) **may** later list "ships discoverable app icon" as an **optional** criterion -- encourage polish, do not block certification of flag-compliant tools that lack chrome assets.
+`{FreeCLI} Certified` (or SOS track extensions) **may** later list "ships discoverable app icon" as an **optional** criterion -- encourage polish, do not block certification of flag-compliant tools that lack chrome assets.
 
 == Cross-links (light)
 
@@ -115,7 +115,7 @@ Do **not** require SOS for icons to work. SOS remains the flag-syntax track (xre
 | Piece | Relationship
 
 | **prohelp**
-| Owns `help.sdl` authoring; natural home for `app.icon`. Shell-agnostic; not bundled into Open Shell.
+| Owns `help.sdl` authoring; natural home for `app.icon`. Shell-agnostic; not bundled into Plus Shell.
 
 | **SOS**
 | Flag/options clarity track; optional future certification checkbox for icons -- do not conflate with structured shells.
@@ -134,7 +134,7 @@ Do **not** require SOS for icons to work. SOS remains the flag-syntax track (xre
 
 * Replacing OS installer icons for GUI apps
 * Mandating SVG-only or PNG-only
-* Full prohelp schema patch in this repo (proposal; implement in `openshellorg/prohelp` when ready)
+* Full prohelp schema patch in this repo (proposal; implement in `FreeCLI/prohelp` when ready)
 * Generating icons from argv screenshots
 
 == Demo (tab chrome)

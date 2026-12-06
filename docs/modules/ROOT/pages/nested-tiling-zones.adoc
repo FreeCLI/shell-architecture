@@ -29,7 +29,7 @@ Abstract pattern: link:https://github.com/HCI-Nerdz/docs/blob/main/docs/modules/
 | How humans manage regions inside app chrome; vocabulary; group vs zone registration; not-OS-WM stance.
 
 | Terminal **application** of nested zones
-| **OpenShellOrg** / open-terminal
+| **FreeCLI** / open-terminal
 | PTY surfaces in zones; manager chrome; association fields; first implementation home.
 
 | Project-spawned zones / grid orchestration
@@ -127,4 +127,4 @@ image::open-terminal/layout-nested-zones.png[Contained tiling zones demo: popula
 * xref:open-terminal-host.adoc[open-terminal Host]
 * xref:session-association.adoc[Session association]
 * xref:division-of-labor.adoc[Division of Labor]
-* Product model: link:https://github.com/openshellorg/open-terminal/blob/main/docs/PRODUCT-MODEL.adoc[PRODUCT-MODEL.adoc]
+* Product model: link:https://github.com/FreeCLI/open-terminal/blob/main/docs/PRODUCT-MODEL.adoc[PRODUCT-MODEL.adoc]

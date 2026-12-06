@@ -15,4 +15,4 @@ These are complementary:
 
 == Certification vs host requirement
 
-SOS certification remains OpenShellOrg's flag-syntax track. Requiring Nushell (via `nu-require` or equivalent) is a separate, optional product decision for tools that need structured pipelines. Mixing the two is encouraged when it helps users; conflating them is not.
+SOS certification remains FreeCLI's flag-syntax track. Requiring Nushell (via `nu-require` or equivalent) is a separate, optional product decision for tools that need structured pipelines. Mixing the two is encouraged when it helps users; conflating them is not.

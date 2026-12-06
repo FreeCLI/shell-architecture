@@ -1,10 +1,10 @@
-= Stance: Open Shell in D, Nushell as reference
+= Stance: Plus Shell in D, Nushell as reference
 :navtitle: Stance
 :toc: preamble
 
 == What changed
 
-We **do** ship a structured shell: link:xref:open-shell.adoc[Open Shell] in **Dlang**.
+We **do** ship a structured shell: link:xref:plush.adoc[Plus Shell] in **Dlang**.
 
 We **do not** claim Nushell is wrong — it proved the model. Upstream Nu remains the reference for **`nu` compatibility mode** and for users who want vanilla Nushell.
 
@@ -13,14 +13,14 @@ Cause arrived: context chrome, overlay layers, control plane, and a default synt
 
 == What we will do
 
-* **Ship** `openshellorg/open-shell` — default `oso` mode + compatibility modes (`nu`, `bash`, …)
+* **Ship** `FreeCLI/plush` — default `oso` mode + compatibility modes (`nu`, `bash`, …)
 * **Reproduce** Nushell behavior in D for `nu` mode baseline (parity tests), not as the default UX
 * **Advocate** structured pipelines in docs; credit PowerShell history, Nushell as reference implementation
 * **Build companion libraries** (`nu-require`, `shell-context`, `nu-emit`, …) — usable from any mode where applicable
-* **Contribute upstream** when a fix helps everyone and is not OSO-specific chrome
+* **Contribute upstream** when a fix helps everyone and is not FreeCLI-specific chrome
 
 == What we will not do
 
-* Imply prohelp requires Open Shell (see xref:shell-display-layers.adoc#_naming_proshell_vs_alternatives[naming note])
+* Imply prohelp requires Plus Shell (see xref:shell-display-layers.adoc#_naming_proshell_vs_alternatives[naming note])
 * Pretend `bash` mode covers zsh/fish/oil on day one — add modes explicitly
 * Shell out to `nu` binary as the primary execution strategy

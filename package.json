@@ -1,5 +1,5 @@
 {
-  "name": "@openshellorg/shell-architecture",
+  "name": "@freecli/shell-architecture",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@10.28.2",

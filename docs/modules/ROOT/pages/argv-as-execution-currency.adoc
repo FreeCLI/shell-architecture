@@ -42,7 +42,7 @@ Dev-Centr's Equivalence Engine has a `code` domain that *is* a path (version hop
 [.themed-svg]
 image::playtime-facets-not-lattice.svg[alt="Catalog table versus a forbidden path-segment lattice"]
 
-OpenShellOrg's job here is the stance, not the catalog:
+FreeCLI's job here is the stance, not the catalog:
 
 * Tools should expose argv.
 * Wrapping argv in a shell string is how quoting bugs are born.

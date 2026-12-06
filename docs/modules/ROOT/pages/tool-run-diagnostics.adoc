@@ -33,8 +33,8 @@ The radiator analogy: a driver who needs “why is it overheating?” should not
 |---|---|---|
 | **Structured diagnostics** | Machine-readable events (file, span, code, message, related) | Already exists: SARIF, `rustc --error-format=json`, clang/LLVM tooling JSON, MSVC SARIF |
 | **Programmer-POV copy** | Human wording / next action | Often a **presentation** layer over codes — HCI concern; not a full frontend rewrite |
-| **Run bus + daemon UI** | Index runs, collapse finished ones, link shell ↔ UI | **OpenShellOrg job** |
-| **Shell session identity** | Stable id in env + chrome | Adjacent to xref:session-association.adoc[session association]; expose in open-shell / open-terminal |
+| **Run bus + daemon UI** | Index runs, collapse finished ones, link shell ↔ UI | **FreeCLI job** |
+| **Shell session identity** | Stable id in env + chrome | Adjacent to xref:session-association.adoc[session association]; expose in Plus Shell (plush) / open-terminal |
 
 LLVM is a high-leverage **adapter** target (`DiagnosticConsumer` / JSON), not the whole ecosystem. Non-LLVM tools plug in via SARIF/JSON wrappers the same way.
 
@@ -59,7 +59,7 @@ A Tool Run is **not** “the compiler opened a window.” It is a durable object
 | Surface | Role |
 |---|---|
 | **Daemon / bus** | Source of truth: register, progress, diagnostics, collapse, history. Lives whether or not any window is visible. |
-| **Standalone GUI** | Default for raw terminal / no host: popup or docked run viewer (OpenShellOrg / open-terminal family). |
+| **Standalone GUI** | Default for raw terminal / no host: popup or docked run viewer (FreeCLI / open-terminal family). |
 | **Embeddable library** | Same run model + widgets (timeline row, run chip, diagnostic panel) for agent hosts to mount *inside* their chrome. |
 | **Wrappers / CLI** | Spawn tools, tee logs, emit bus events, print stub + magic link. Humans and harnesses both enter here. |
 
@@ -93,13 +93,13 @@ Magic links: OSC-8 in capable hosts; else plain `opensh://…`. Host flash/focus
 
 == Session identity
 
-Expose a stable **`OPENSH_SESSION_ID`** (and optional agent correlation) in open-shell / open-terminal chrome — inside the shell render area or in host chrome when the host cooperates (xref:host-chrome-negotiation.adoc[host chrome negotiation]).
+Expose a stable **`OPENSH_SESSION_ID`** (and optional agent correlation) in Plus Shell (plush) / open-terminal chrome — inside the shell render area or in host chrome when the host cooperates (xref:host-chrome-negotiation.adoc[host chrome negotiation]).
 
 Finished runs collapse to a small tile in the daemon index (“open” restores the full panel). Mentally link the run to the shell that spawned it; `focusShell` / border flash is the host’s job when buried in tabs.
 
-== Build order (OSO-controlled)
+== Build order (FreeCLI-controlled)
 
-. **`OPENSH_SESSION_ID`** (+ optional agent correlation) in open-shell / open-terminal chrome
+. **`OPENSH_SESSION_ID`** (+ optional agent correlation) in Plus Shell (plush) / open-terminal chrome
 . **Run daemon** as a session-association subscriber (runs as surfaces that collapse)
 . **Wrapper / library** (`opensh-run` or similar): spawn tool, tee log, post events, print stub+link — works on *today’s* `rustc`/`clang` JSON
 . **LLVM / adapter plugins** later for nicer POV messages and zero-wrapper paths
@@ -111,12 +111,12 @@ Framework yes; “refactor every compiler around a GUI” no — refactor them a
 
 | Org | Owns |
 |---|---|
-| **OpenShellOrg** | Protocol, wrappers, bus, session ids, open-terminal / open-shell hosts, this canon |
+| **FreeCLI** | Protocol, wrappers, bus, session ids, open-terminal / Plus Shell (plush) hosts, this canon |
 | **HCI Nerdz** | Programmer-POV wording patterns; channel switcher / attention as interaction research; demos |
 | **Desktop Tooling** | OS-level attention helpers when the host is the desktop itself (flash, focus, tray index) — not the shell protocol |
 | **Dev-Centr** | Agentic harness embedding: timeline mounts, `embed`/`headless` defaults, toolchain advice pointing here |
 
-Division detail: xref:division-of-labor.adoc[DevCentr and OpenShellOrg]; HCI face link:https://hci-nerdz.github.io/docs/hci-nerdz/division-of-labor.html[HCI division of labor].
+Division detail: xref:division-of-labor.adoc[DevCentr and FreeCLI]; HCI face link:https://hci-nerdz.github.io/docs/hci-nerdz/division-of-labor.html[HCI division of labor].
 
 == Related
 

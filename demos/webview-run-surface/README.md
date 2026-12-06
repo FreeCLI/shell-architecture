@@ -1,6 +1,6 @@
 # Webview run surface (companion demo)
 
-Runnable sketch for the OpenShellOrg **HTML stream console** canon page
+Runnable sketch for the FreeCLI **HTML stream console** canon page
 ([webview-run-surface.adoc](../../docs/modules/ROOT/pages/webview-run-surface.adoc)).
 
 ## Quick start
@@ -33,4 +33,4 @@ Toggle **Flicker contrast mode** in the page to see whole-zone HTML rewrite per 
 
 ## License
 
-MIT — same as [shell-architecture](https://github.com/openshellorg/shell-architecture).
+MIT — same as [shell-architecture](https://github.com/FreeCLI/shell-architecture).

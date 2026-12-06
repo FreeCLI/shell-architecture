@@ -14,7 +14,7 @@ The **gutter** is the left reserved band for shell-owned chrome markers.
 Its **primary** job on the input line is **`▶` (U+25B6)** — the type-here grabber.
 Do **not** draw `▶` as a separate token outside the gutter.
 
-Open Shell ships **both** layouts as first-class experimental modes.
+Plus Shell ships **both** layouts as first-class experimental modes.
 **2-line** is the preferred product default; **1-line** stays available for muscle memory and spatial compare.
 
 == Gutter owns `▶`
@@ -47,7 +47,7 @@ When prohelp matches, `?` joins `▶` **inside** the gutter band (adjacent cells
 
 | **2-line** (preferred default)
 | Line 1: all contexts together (path, `user@host`, app/tool tokens). Line 2: **gutter (`▶` / `?▶` / …)** + command editor only.
-| Recommended Open Shell default.
+| Recommended Plus Shell default.
 
 | **1-line** (legacy / compare)
 | Gutter (`▶`) + contexts + command on one row.
@@ -194,7 +194,7 @@ Prefer wrapping one context surface.
 * xref:prohelp-gutter.adoc[Prohelp and prompt gutter]
 * xref:host-chrome-negotiation.adoc[Host chrome negotiation]
 * xref:shell-display-layers.adoc[Display and control layers]
-* xref:open-shell.adoc[Open Shell]
+* xref:plush.adoc[Plus Shell]
 * link:https://hci-nerdz.github.io/docs/hci-nerdz/shell-context-chrome.html[Shell context chrome @ HCI Nerdz]
 * link:https://hci-nerdz.github.io/shell-context-demo/[shell-context-demo]
 

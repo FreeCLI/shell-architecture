@@ -8,7 +8,7 @@ Open Terminal is a **multi-mode** host. The HCI-Nerdz
 link:https://hci-nerdz.github.io/shell-context-demo/[shell-context-demo]
 is a **facsimile desk** for those modes: enough chrome to feel the workflow, not a fake OS window manager.
 
-Real windowing stays in link:https://github.com/openshellorg/open-terminal[open-terminal] / dew.
+Real windowing stays in link:https://github.com/FreeCLI/open-terminal[open-terminal] / dew.
 
 == Catalog
 
@@ -49,4 +49,4 @@ Suite home: link:https://hci-nerdz.github.io/shell-context-demo/[shell-context-d
 * xref:nested-tiling-zones.adoc[Nested zones]
 * xref:devcentr-terminal-manager.adoc[DevCentr terminal manager]
 * xref:session-association.adoc[Session association]
-* Product model: link:https://github.com/openshellorg/open-terminal/blob/main/docs/PRODUCT-MODEL.adoc[PRODUCT-MODEL.adoc]
+* Product model: link:https://github.com/FreeCLI/open-terminal/blob/main/docs/PRODUCT-MODEL.adoc[PRODUCT-MODEL.adoc]

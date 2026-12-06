@@ -1,10 +1,10 @@
 = Shell Host and Environment Refresh
 :navtitle: Shell Host and Env Refresh
-:description: Product plan for OpenShellOrg env-refresh CLI/Nu module and shell-host (Windows Terminal fork) — fix stale PATH/env without waiting on VS Code.
+:description: Product plan for FreeCLI env-refresh CLI/Nu module and shell-host (Windows Terminal fork) — fix stale PATH/env without waiting on VS Code.
 
 Stale PATH and other environment variables after installs are a chronic shell and IDE pain. Host apps inherit a snapshot; "open a new terminal" often fails inside VS Code and Cursor; Chocolatey `refreshenv` is unreliable. Microsoft historically closed or dismissed PATH-reload requests; a concrete Refresh Environment button (link:https://github.com/microsoft/vscode/issues/299940[vscode#299940], link:https://github.com/microsoft/vscode/pull/299941[PR #299941]) should not be the only bet.
 
-**OpenShellOrg owns the reusable fix.** DevCentr consumes it and keeps a thin built-in inject stub until then.
+**FreeCLI owns the reusable fix.** DevCentr consumes it and keeps a thin built-in inject stub until then.
 
 == Repositories
 
@@ -12,10 +12,10 @@ Stale PATH and other environment variables after installs are a chronic shell an
 |===
 | Repo | Role
 
-| `openshellorg/env-refresh` (planned)
+| `FreeCLI/env-refresh` (planned)
 | CLI + Nushell module — working refresh command
 
-| `openshellorg/terminal` (fork of link:https://github.com/microsoft/terminal[microsoft/terminal])
+| `FreeCLI/terminal` (fork of link:https://github.com/microsoft/terminal[microsoft/terminal])
 | **shell-host** product base — Windows Terminal fork where we add env-health chrome and inject UX. Local clone: `Z:\code\github.com\openshellorg\.forks\terminal`
 |===
 
@@ -34,21 +34,21 @@ Practitioner background (Dev-Centr general-knowledge): https://github.com/dev-ce
 |===
 | Actor | Role
 
-| **OpenShellOrg `env-refresh`**
+| **FreeCLI `env-refresh`**
 | Correct per-shell (and Nu-first) reload of PATH and other system/user vars into the **current** process; structured output for hosts; short command users can type
 
-| **OpenShellOrg `terminal` (shell-host)**
+| **FreeCLI `terminal` (shell-host)**
 | Windows Terminal fork: per-tab env health, desync banner between tab bar and shell, Fix / Insert command split control, PTY inject
 
 | **DevCentr**
-| Repo-scoped terminal now; prefer OpenShellOrg terminal / `env-refresh` when installed; minimal built-in inject until then
+| Repo-scoped terminal now; prefer FreeCLI terminal / `env-refresh` when installed; minimal built-in inject until then
 |===
 
 See xref:division-of-labor.adoc[Division of Labor].
 
 == A. Planned product: `env-refresh`
 
-Repository (planned): `openshellorg/env-refresh`
+Repository (planned): `FreeCLI/env-refresh`
 
 === Goals
 
@@ -73,14 +73,14 @@ Repository (planned): `openshellorg/env-refresh`
 
 == B. Product: `terminal` (shell-host) — Windows Terminal fork
 
-Repository: `openshellorg/terminal` (fork of microsoft/terminal).
+Repository: `FreeCLI/terminal` (fork of microsoft/terminal).
 
-We do **not** greenfield a terminal emulator. We fork Windows Terminal and insert OpenShellOrg env-refresh UX into its tab + content chrome.
+We do **not** greenfield a terminal emulator. We fork Windows Terminal and insert FreeCLI env-refresh UX into its tab + content chrome.
 
 === Related stack (inventory — not a product flip)
 
 Hive audit (2026-08-28, DPI note updated same day): dlang-supplemental already has a **2D GPU** path (vello-d / Vello+wgpu) and a **retained-mode GUI** (dew + app-kit dui), plus alternate desktop bindings (avalonia-d) and in-terminal TUI bindings (opentui-d). **Whole-UI DPI/content scale** now lives in link:https://github.com/dlang-supplemental/dew[`dew.scale`] / `App.contentScale` (logical layout → scaled display list; GLFW + Win32 DPI probes). ConPTY/PTY **host bindings** are addressed by link:https://code.dlang.org/packages/pty-d[dlang-supplemental/pty-d] on DUB (Windows ConPTY + POSIX `posix_openpt`; thin FFI only). VT/ANSI → cell-grid **screen model** is link:https://code.dlang.org/packages/vt-d[dlang-supplemental/vt-d] on DUB (pure logic; no PTY/window/GPU). Still **missing** for a production greenfield terminal: live ConPTY IO + multi-window index chrome + env-refresh parity.
-Scaffold started: link:https://github.com/openshellorg/open-terminal[`openshellorg/open-terminal`] (decoupled session-index product model; headless `vt-d` spike; dew pane spike). See xref:open-terminal-host.adoc[open-terminal host].
+Scaffold started: link:https://github.com/FreeCLI/open-terminal[`FreeCLI/open-terminal`] (decoupled session-index product model; headless `vt-d` spike; dew pane spike). See xref:open-terminal-host.adoc[open-terminal host].
 Prior "window piping" dlangui code: **NOT FOUND** -- product seed is the decoupled calling-window index (tabs / thumbnail grid) vs separate session OS windows.
 
 Windows Terminal Ctrl+= zooms shell contents only — inferior if the goal is consistent scale of chrome + PTY together. That tension is **recorded**, not resolved: committed shell-host remains the WT fork; dew/vello are enabling tech if a later decision needs D-hosted chrome or whole-UI scale. PTY + VT libraries exist (`pty-d`, `vt-d`); DPI/scale foundation is in dew. **Committed** near-term host remains the WT fork. Parallel greenfield scaffold: xref:open-terminal-host.adoc[open-terminal] -- keep the fork until env-refresh + host-chrome parity.
@@ -136,12 +136,12 @@ Rules:
 
 === Upstream relationship
 
-* Track microsoft/terminal; keep OpenShellOrg changes in clearly named modules/files where practical.
+* Track microsoft/terminal; keep FreeCLI changes in clearly named modules/files where practical.
 * Branding / package identity can diverge later (`shell-host` product name vs repo `terminal`); v1 identity is the fork repo.
 
 == C. Nushell ecosystem advocacy
 
-OpenShellOrg promotes Nushell as the default structured shell. PATH/env refresh pain must be a **non-issue** in that story:
+FreeCLI promotes Nushell as the default structured shell. PATH/env refresh pain must be a **non-issue** in that story:
 
 * First-class Nu module and docs for `env-refresh`
 * Host (this Terminal fork, DevCentr) detect Nu and show Nu recipes, not only PowerShell one-liners
@@ -156,14 +156,14 @@ We cite and learn from:
 * Closed / not-planned PATH reload threads (for example #159986, #168020)
 * Author proposal: link:https://github.com/microsoft/vscode/issues/299940[#299940] and link:https://github.com/microsoft/vscode/pull/299941[PR #299941] (inject shell-appropriate refresh into all terminals)
 
-**Product responsibility for a working solution is OpenShellOrg + DevCentr**, not waiting on microsoft/vscode merge outcomes. Shipping in a Terminal fork is the chosen path.
+**Product responsibility for a working solution is FreeCLI + DevCentr**, not waiting on microsoft/vscode merge outcomes. Shipping in a Terminal fork is the chosen path.
 
 == Implementation sequence
 
 . Spec and docs (this page + Dev-Centr general-knowledge / terminal spec) — done; UX refined here.
-. Fork + clone `openshellorg/terminal` to `openshellorg/.forks/terminal` — **done** (https://github.com/openshellorg/terminal).
+. Fork + clone `FreeCLI/terminal` to `reecli/.forks/terminal` — **done** (https://github.com/FreeCLI/terminal).
 . Spike in fork: per-tab health light, `EnvRefreshInfoBar` + Fix/Insert SplitButton, OS Path poll — **landed** (see `OPENSHELLORG.adoc` in the fork).
-. Scaffold `openshellorg/env-refresh` — Nu module + CLI; wire Terminal to prefer it.
+. Scaffold `FreeCLI/env-refresh` — Nu module + CLI; wire Terminal to prefer it.
 . Hook `WM_SETTINGCHANGE` (WindowEmperor already notes GH#15102); regenerate host process env for new tabs.
 . DevCentr: prefer this Terminal build for "Open external"; upgrade repo terminal stub to match Fix/Insert semantics.
 . Optional: upstream Nu docs/module coordination; keep SOS / nu-emit / nu-require as separate tracks.
@@ -189,7 +189,7 @@ Already wired to upstream layout:
 
 == Top context bar (sibling chrome)
 
-The same `openshellorg/terminal` fork is the **first-class host** for xref:host-chrome-negotiation.adoc[host chrome negotiation] — mounting Open Shell's top context bar (line mode, arrow mode) in native UI chrome.
+The same `FreeCLI/terminal` fork is the **first-class host** for xref:host-chrome-negotiation.adoc[host chrome negotiation] — mounting Plus Shell's top context bar (line mode, arrow mode) in native UI chrome.
 Env-refresh widgets and the top context bar share the host integration surface; they are different chrome widgets.
-When the host rejects or is unknown, Open Shell falls back to display-overlay (see xref:shell-display-layers.adoc[display layers]).
+When the host rejects or is unknown, Plus Shell falls back to display-overlay (see xref:shell-display-layers.adoc[display layers]).
 
