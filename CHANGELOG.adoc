@@ -6,6 +6,13 @@ All notable changes to this project will be documented here.
 
 For longer narratives, see link:changelog-details/[changelog-details/] (when present).
 
+== 2026-12-05
+
+=== FreeCLI rename
+
+* Renamed for FreeCLI: OpenShellOrg is now FreeCLI (freecli.org) and open-shell is now Plus Shell (`plush`); links point to github.com/FreeCLI and docs.freecli.org.
+* Renamed xref:plush.adoc[Plus Shell] page from `open-shell.adoc` with `:page-aliases:` for the old URL; updated `xref:freecli::` cross-refs from `open-shell-org`.
+
 == 2026-11-15
 
 === README contents list
