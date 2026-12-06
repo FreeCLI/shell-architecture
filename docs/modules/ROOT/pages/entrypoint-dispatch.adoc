@@ -4,7 +4,7 @@
 
 You clone a repo, run `pnpm install`, and everything looks fine until you hit `node` or start the dev server. `package.json` says Node 18 (or there is an `.nvmrc` with `18`). You type `node --version` and get 22—or the IDE launches its own `node` from an absolute path and you never even see the mismatch until something crashes. Native addons were built for a different ABI. Errors make it sound like *you* broke something. Someone on Slack says “just `nvm use` and rebuild better-sqlite3.” You were not careless. The program that started when you ran the command was simply the wrong one.
 
-That failure is common and predictable. It is also fixable at the moment a shell or CLI turns your keystroke into a running process. This page walks through what should happen there—and how OpenShellOrg’s work sits next to DevCentr’s broader toolchain docs.
+That failure is common and predictable. It is also fixable at the moment a shell or CLI turns your keystroke into a running process. This page walks through what should happen there—and how FreeCLI’s work sits next to DevCentr’s broader toolchain docs.
 
 == The project says one version; your machine runs another
 
@@ -63,9 +63,9 @@ image::toolchain-architecture.svg[How pinning, health checks, and the shell fit 
 include::partial$diagrams/toolchain-architecture.mmd[]
 ----
 
-.Sibling focus: DevCentr lifecycle, OpenShellOrg at the shell
+.Sibling focus: DevCentr lifecycle, FreeCLI at the shell
 [.themed-svg]
-image::sibling-ownership.svg[DevCentr covers toolchain lifecycle; OpenShellOrg covers behavior when you invoke a command,width=100%]
+image::sibling-ownership.svg[DevCentr covers toolchain lifecycle; FreeCLI covers behavior when you invoke a command,width=100%]
 
 .Mermaid source
 [source,mermaid,role=diagram-source]
@@ -87,21 +87,21 @@ That behavior belongs on the command people actually run (`node`, your wrapper, 
 
 == A worked example: wrong shell host
 
-OpenShellOrg’s https://github.com/openshellorg/nu-require[`nu-require`] uses the same pattern for a different mismatch: the project expects **Nushell** but you started **bash**. It can offer to install Nushell and **re-launch** the same invocation under it. Wrong Node major at the `node` entrypoint is the same idea with a different pin file.
+FreeCLI’s https://github.com/FreeCLI/nu-require[`nu-require`] uses the same pattern for a different mismatch: the project expects **Nushell** but you started **bash**. It can offer to install Nushell and **re-launch** the same invocation under it. Wrong Node major at the `node` entrypoint is the same idea with a different pin file.
 
 == How this relates to DevCentr
 
 **DevCentr** writes for teams and environments: how you pin toolchains, check health, repair broken installs, and plan upgrades over time. Their link:https://docs.devcentr.org/general-knowledge/explanation/infrastructure/toolchain-management.html[Toolchain Management Pattern] is the long-form philosophy; the link:https://docs.devcentr.org/general-knowledge/explanation/infrastructure/toolchain-control-plane.html[Toolchain Control Plane] essay goes deeper on the control-plane shape.
 
-**OpenShellOrg** focuses on the moment you hit Enter: the program that starts should match the project’s pin, or it should fetch what is missing and try again—without rewriting your global defaults.
+**FreeCLI** focuses on the moment you hit Enter: the program that starts should match the project’s pin, or it should fetch what is missing and try again—without rewriting your global defaults.
 
 The two doc sets are siblings, not competing rulebooks. Read both when you care about “always the right toolchain”; start here when the pain is “I typed `node` and the wrong thing ran.”
 
-* link:https://docs.devcentr.org/general-knowledge/explanation/infrastructure/devcentr-and-openshellorg.html[Dev-Centr and OpenShellOrg] (DevCentr’s overview of the partnership)
+* link:https://docs.devcentr.org/general-knowledge/explanation/infrastructure/devcentr-and-freecli.html[Dev-Centr and FreeCLI] (DevCentr’s overview of the partnership)
 * xref:devcentr.adoc[Relationship] · xref:division-of-labor.adoc[Division of labor]
 * xref:shell-host-and-env-refresh.adoc[Shell Host and Env Refresh] (stale PATH after installs—a related shell pain)
 * xref:nu-require::index.adoc[nu-require]
-* xref:open-shell-org::index.adoc[open-shell-org] (SOS flag-syntax certification—complementary, not a substitute for install-and-re-run)
+* xref:freecli::index.adoc[freecli] (SOS flag-syntax certification—complementary, not a substitute for install-and-re-run)
 
 === Who writes what (plain version)
 
@@ -113,10 +113,10 @@ The two doc sets are siblings, not competing rulebooks. Read both when you care 
 | DevCentr — link:https://docs.devcentr.org/general-knowledge/explanation/infrastructure/toolchain-management.html[Toolchain Management Pattern]
 
 | “What should happen when someone runs `node` / our CLI / the SDK launcher?”
-| OpenShellOrg — this page; `nu-require`; planned `env-refresh` and shell-host work (xref:shell-host-and-env-refresh.adoc[Shell Host and Env Refresh])
+| FreeCLI — this page; `nu-require`; planned `env-refresh` and shell-host work (xref:shell-host-and-env-refresh.adoc[Shell Host and Env Refresh])
 
 | “How should CLI flags be spelled and certified?”
-| xref:open-shell-org::index.adoc[open-shell-org] (SOS)
+| xref:freecli::index.adoc[freecli] (SOS)
 |===
 
 == If you ship a version pin

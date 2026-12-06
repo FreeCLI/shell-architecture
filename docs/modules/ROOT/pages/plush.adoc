@@ -1,24 +1,25 @@
-= Open Shell (Dlang runtime)
-:navtitle: Open Shell
-:description: OpenShellOrg structured shell in D — default OSO syntax mode plus compatibility modes (nu, bash, …) reproduced from Nushell as baseline.
+= Plus Shell (Dlang runtime)
+:navtitle: Plus Shell
+:page-aliases: open-shell.adoc
+:description: FreeCLI structured shell in D — command `plush`; default `oso` syntax mode plus compatibility modes (nu, bash, …) reproduced from Nushell as baseline.
 
 Write this so someone with no background can follow.
 
 == Stance pivot
 
-OpenShellOrg previously documented *advocate Nushell, do not reinvent*.
+FreeCLI previously documented *advocate Nushell, do not reinvent*.
 That stance applied while the gap was **standards and companion libraries**.
 
-The gap is now **session context, display layers, control plane, and syntax modes in one runtime** — large enough to ship **Open Shell** as our shell in **Dlang**, with Nushell preserved as a **compatibility mode baseline**, not as the implementation host.
+The gap is now **session context, display layers, control plane, and syntax modes in one runtime** — large enough to ship **Plus Shell** as our shell in **Dlang**, with Nushell preserved as a **compatibility mode baseline**, not as the implementation host.
 
 Nushell (Rust) remains credited and recommended for users who want upstream Nu only.
-Open Shell is for users who want OSO layers, context chrome, and room to improve formatting without waiting on upstream.
+Plus Shell is for users who want FreeCLI layers, context chrome, and room to improve formatting without waiting on upstream.
 
 == Repository
 
-**Primary:** `openshellorg/open-shell` (planned) — Dlang, `dub.sdl`, `{OSO} Certified` target.
+**Primary:** `FreeCLI/plush` (planned) — Dlang, `dub.sdl`, `{FreeCLI} Certified` target.
 
-**Not** `openshellorg/nushell` fork as runtime (archived direction). Rust Nushell source tree is a **reference corpus** for `nu` mode parity.
+**Not** `FreeCLI/nushell` fork as runtime (archived direction). Rust Nushell source tree is a **reference corpus** for `nu` mode parity.
 
 Companion repos unchanged: `shell-context`, `terminal` (shell-host), `prohelp`, `nu-emit`, `project-map`.
 
@@ -29,7 +30,7 @@ Companion repos unchanged: `shell-context`, `terminal` (shell-host), `prohelp`, 
 | Mode id | Role | Notes
 
 | *`oso`* (default)
-| Open Shell native syntax + structured pipelines + OSO display/context layers
+| Plus Shell native syntax + structured pipelines + FreeCLI display/context layers
 | **Product default.** Formatting and UX may diverge from Nushell where we improve clarity
 
 | *`nu`*
@@ -61,7 +62,7 @@ It is the syntax and rendering we own — informed by Nushell’s structured pip
 
 * Table/list formatting and width rules
 * Error message shape and context hints
-* Literal syntax where OSO clarity wins
+* Literal syntax where FreeCLI clarity wins
 * Integration with context tokens, xref:prohelp-gutter.adoc[prompt gutter], and overlay layers (first-class)
 
 **`nu` mode** exists so scripts, docs, and muscle memory transfer.
@@ -79,42 +80,42 @@ Implement by porting/reproducing Nushell semantics in D against upstream fixture
 | Upstream test corpus / recorded sessions
 | Parity oracles (subset initially)
 
-| Open Shell `oso` mode
+| Plus Shell `oso` mode
 | New tests; no requirement to match Nu output byte-for-byte
 
 | Display golden files
-| Separate per mode — `nu` mode tracks Nu; `oso` mode tracks OSO spec
+| Separate per mode — `nu` mode tracks Nu; `oso` mode tracks FreeCLI spec
 |===
 
-Phase 0: document mode matrix + fixture layout in `open-shell/tests/parity/nu/`.
+Phase 0: document mode matrix + fixture layout in `plush/tests/parity/nu/` (release tree may still be named `open-shell` until the rename release).
 Phase 1: minimal `oso` parser + pipeline + one builtin; stub `nu` mode parser fed by fixtures.
 Phase 2: context + layers in runtime (link xref:shell-display-layers.adoc[display layers]).
 
 == Dlang why
 
-* Consistent with link:https://github.com/openshellorg/project-map[project-map] and OSO D libraries
+* Consistent with link:https://github.com/FreeCLI/project-map[project-map] and FreeCLI D libraries
 * Single language for shell runtime + `shell-context` + terminal protocol experiments (via dlang-supplemental interaction mods)
 * Long-running process + typed pipelines fit D well
 
 Rust remains fine for **nu-emit** C API and small native tools; the **shell REPL** is D.
 
-== Relationship to other OSO products
+== Relationship to other FreeCLI products
 
 [cols="1,2"]
 |===
 | Product | Relationship
 
 | xref:shell-display-layers.adoc[Display layers]
-| Implemented inside `open-shell` + `terminal` host
+| Implemented inside `plush` + `terminal` host
 
 | xref:persistent-shell-context.adoc[Persistent context]
-| Session `$context` in `open-shell`; libs in `shell-context`
+| Session `$context` in `plush`; libs in `shell-context`
 
 | prohelp
 | Optional; shell-agnostic sibling — auto-detect help in xref:prohelp-gutter.adoc[prompt gutter] when installed (not bundled)
 
 | xref:thesis.adoc[Thesis]
-| Still true: separate transport from presentation — Open Shell is how we ship that
+| Still true: separate transport from presentation — Plus Shell is how we ship that
 |===
 
 == Non-goals (v0)
@@ -127,7 +128,7 @@ Rust remains fine for **nu-emit** C API and small native tools; the **shell REPL
 
 == Typography
 
-Default terminal/cell font: **Consolas** (curated for OSO chrome visual language — not "any monospace").
+Default terminal/cell font: **Consolas** (curated for FreeCLI chrome visual language — not "any monospace").
 Users and host chrome may override; see xref:typography.adoc[typography] for fallback stack and rationale.
 
 == Related

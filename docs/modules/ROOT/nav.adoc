@@ -20,7 +20,7 @@
 ** xref:nested-tiling-zones.adoc[Nested Zones]
 ** xref:host-chrome-negotiation.adoc[Host Chrome Negotiation]
 ** xref:host-native-widgets.adoc[Host Native Widgets]
-** xref:open-shell.adoc[Open Shell]
+** xref:plush.adoc[Plus Shell]
 ** xref:persistent-shell-context.adoc[Persistent Shell Context]
 ** xref:shell-display-layers.adoc[Display and Control Layers]
 ** xref:prompt-spatial-layout.adoc[Prompt Spatial Layout]
