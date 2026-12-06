@@ -1,9 +1,9 @@
 = Diagram ownership and synchronization
 
-The four OpenShell-native diagrams remain generated from the `.mmd` and Themed SVG manifests under `docs/modules/ROOT/partials/diagrams/`.
+The four FreeCLI-native diagrams remain generated from the `.mmd` and Themed SVG manifests under `docs/modules/ROOT/partials/diagrams/`.
 Committed outputs live in `docs/modules/ROOT/images/` as `*.svg` and `*.host.svg` pairs.
 
-== OpenShell-native bake (local)
+== FreeCLI-native bake (local)
 
 If your change touches `docs/modules/ROOT/partials/diagrams/*.mmd` or the matching `*.theme.json` files:
 
@@ -27,4 +27,4 @@ The twelve PlayTime diagrams are fixed consumer artifacts owned by https://githu
 
 Run `pnpm playtime:sync` to read that exact commit from the local Scriptbook git object database. Set `PLAYTIME_SOURCE` when the checkout is elsewhere. The command never reads Scriptbook's working tree.
 
-Run `pnpm test` to regenerate-check only the four OpenShell-native diagrams and validate all 36 committed PlayTime assets against `playtime-artifacts.json`. The checksum, XML, safety, accessibility, and adaptive/host checks do not require a sibling checkout.
+Run `pnpm test` to regenerate-check only the four FreeCLI-native diagrams and validate all 36 committed PlayTime assets against `playtime-artifacts.json`. The checksum, XML, safety, accessibility, and adaptive/host checks do not require a sibling checkout.

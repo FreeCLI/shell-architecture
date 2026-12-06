@@ -21,7 +21,7 @@ const ICON_SCALE = ICON_SIZE / 24
 const diagrams = {
   "declaration-without-dispatch": ["Declaration without dispatch", "A launcher declares a version but starts the unverified command already on PATH."],
   "honest-entrypoint-dispatch": ["Honest entrypoint dispatch", "The entrypoint resolves, installs, verifies, and re-executes the requested tool version."],
-  "sibling-ownership": ["Sibling project ownership", "DevCentr owns lifecycle policy while OpenShellOrg owns honest entrypoint dispatch."],
+  "sibling-ownership": ["Sibling project ownership", "DevCentr owns lifecycle policy while FreeCLI owns honest entrypoint dispatch."],
   "toolchain-architecture": ["Toolchain architecture", "The official entrypoint owns pin resolution, installation, re-execution, and lifecycle handoff."],
 }
 

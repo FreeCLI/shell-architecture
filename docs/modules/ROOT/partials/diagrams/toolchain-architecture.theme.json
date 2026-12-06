@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "namespace": "openshell-diagram",
+  "namespace": "freecli-diagram",
   "source": {
     "kind": "diagram-generator",
     "uri": "toolchain-architecture.mmd",

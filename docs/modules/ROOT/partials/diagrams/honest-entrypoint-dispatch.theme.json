@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "namespace": "openshell-diagram",
+  "namespace": "freecli-diagram",
   "source": { "kind": "diagram-generator", "uri": "honest-entrypoint-dispatch.mmd", "generator": "@mermaid-js/mermaid-cli 11.9.0 + @devcentr/mermaid-svg-css-vars 0.1.2" },
   "tokens": [{ "id": "color.surface.primary" }, { "id": "color.surface.secondary" }, { "id": "color.text.primary" }, { "id": "color.text.muted" }, { "id": "color.border.primary" }, { "id": "color.edge" }, { "id": "color.status.warning" }],
   "defaultPreset": "light",
