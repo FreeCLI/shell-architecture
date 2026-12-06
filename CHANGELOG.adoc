@@ -6,6 +6,12 @@ All notable changes to this project will be documented here.
 
 For longer narratives, see link:changelog-details/[changelog-details/] (when present).
 
+== 2026-12-06
+
+=== plush v0.3.1
+
+* xref:plush.adoc[Plus Shell] and the display-layers page no longer say the release tree or binary may still be named `open-shell`. Current releases are link:https://github.com/FreeCLI/plush/releases/tag/v0.3.1[plush v0.3.1] (rename in v0.3.0; fragment install fix in v0.3.1) and link:https://github.com/FreeCLI/prohelp/releases/tag/v0.3.2[prohelp v0.3.2].
+
 == 2026-12-05
 
 === FreeCLI rename

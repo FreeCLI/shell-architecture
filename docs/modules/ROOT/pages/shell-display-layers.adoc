@@ -58,7 +58,7 @@ Prohelp and the layered shell are **sibling FreeCLI products**, not a bundle.
 | Keep distinct from Plus Shell fork
 |===
 
-Invocation: users type `plush` (released binary may still be named `open-shell` until the rename release) or `nu` in compatibility mode.
+Invocation: users type `plush` or `nu` in compatibility mode.
 
 == Layer stack (bottom to top)
 

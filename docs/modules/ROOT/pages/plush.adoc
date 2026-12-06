@@ -87,7 +87,7 @@ Implement by porting/reproducing Nushell semantics in D against upstream fixture
 | Separate per mode — `nu` mode tracks Nu; `oso` mode tracks FreeCLI spec
 |===
 
-Phase 0: document mode matrix + fixture layout in `plush/tests/parity/nu/` (release tree may still be named `open-shell` until the rename release).
+Phase 0: document mode matrix + fixture layout in `plush/tests/parity/nu/`.
 Phase 1: minimal `oso` parser + pipeline + one builtin; stub `nu` mode parser fed by fixtures.
 Phase 2: context + layers in runtime (link xref:shell-display-layers.adoc[display layers]).
 
