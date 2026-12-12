@@ -67,7 +67,7 @@ When gutter is disabled or the terminal is too narrow:
 | **Acceptable fallback** — readable everywhere
 
 | Custom TUI glyph
-| **v1 target** — drawn in overlay layer (not stdout/stdin); theme pack id e.g. `oso.help-icon`
+| **v1 target** — drawn in overlay layer (not stdout/stdin); theme pack id e.g. `sos.help-icon`
 |===
 
 Ship `?` first; swap to custom overlay glyph when terminal host supports styled overlay cells without touching the byte stream.

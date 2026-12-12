@@ -13,7 +13,7 @@ Cause arrived: context chrome, overlay layers, control plane, and a default synt
 
 == What we will do
 
-* **Ship** `FreeCLI/plush` — default `oso` mode + compatibility modes (`nu`, `bash`, …)
+* **Ship** `FreeCLI/plush` — default `sos` mode + compatibility modes (`nu`, `bash`, …)
 * **Reproduce** Nushell behavior in D for `nu` mode baseline (parity tests), not as the default UX
 * **Advocate** structured pipelines in docs; credit PowerShell history, Nushell as reference implementation
 * **Build companion libraries** (`nu-require`, `shell-context`, `nu-emit`, …) — usable from any mode where applicable

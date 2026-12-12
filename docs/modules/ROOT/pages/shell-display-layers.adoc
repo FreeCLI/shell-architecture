@@ -168,7 +168,7 @@ Plus Shell (xref:plush.adoc[Dlang runtime]) keeps **one session** and swaps **sy
 |===
 | Mode | Accepts | Default?
 
-| *`oso`*
+| *`sos`*
 | Plus Shell native syntax, structured pipelines, FreeCLI layers/context
 | **Yes** — session starts here
 
@@ -185,13 +185,13 @@ Plus Shell (xref:plush.adoc[Dlang runtime]) keeps **one session** and swaps **sy
 | No
 |===
 
-UI labels use concrete names (*bash*, *nu*, *oso*) — not vague *UNIX*.
+UI labels use concrete names (*bash*, *nu*, *sos*) — not vague *UNIX*.
 
 Swap without nested PTY:
 
 * **UI:** mode selector (dropdown) in `Ctrl+1` slot
 * **Keyboard:** `Ctrl+PgUp` / `Ctrl+PgDn` cycle modes
-* Prompt grey token: `mode: oso` / `mode: nu` / `mode: bash`
+* Prompt grey token: `mode: sos` / `mode: nu` / `mode: bash`
 
 See xref:plush.adoc[Plus Shell] for baseline vs default formatting rules.
 

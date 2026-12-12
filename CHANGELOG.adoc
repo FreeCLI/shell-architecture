@@ -6,6 +6,12 @@ All notable changes to this project will be documented here.
 
 For longer narratives, see link:changelog-details/[changelog-details/] (when present).
 
+== 2026-12-12
+
+=== OSO names become SOS
+
+* Plus Shell's native syntax mode is `sos` (was `oso`) and context variables use the `SOS_CTX_` prefix (was `OSO_CTX_`).
+
 == 2026-12-06
 
 === plush v0.3.1

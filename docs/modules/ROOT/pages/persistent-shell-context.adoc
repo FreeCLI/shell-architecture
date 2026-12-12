@@ -119,7 +119,7 @@ Shell parses stderr or a dedicated fd (TBD — prefer structured stderr line tag
 === Context binding (shell session)
 
 Shell stores bound values in session state (Nushell $env overlay or dedicated $context record).
-Export to child processes as namespaced env vars, e.g. OSO_CTX_GCLOUD_CONFIGURATION=ftn.
+Export to child processes as namespaced env vars, e.g. SOS_CTX_GCLOUD_CONFIGURATION=ftn.
 
 === SOS integration
 
@@ -147,7 +147,7 @@ Libraries in link:https://github.com/FreeCLI/shell-context[shell-context] (plann
 | Spec (SDL schema), polyglot libs (C, C++, D, Rust), reference adapters
 
 | FreeCLI/plush
-| Dlang shell — default oso syntax mode, compatibility parsers, layers, context
+| Dlang shell — default sos syntax mode, compatibility parsers, layers, context
 
 | FreeCLI/terminal (fork)
 | Host-level context bar when inline prompt editing needs GUI dropdowns (see xref:shell-host-and-env-refresh.adoc[shell-host])

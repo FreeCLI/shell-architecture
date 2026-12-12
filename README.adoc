@@ -64,7 +64,7 @@ Published docs: https://docs.freecli.org/shell-architecture/
 2. **SOS** (flag syntax) and structured shells are *complementary layers* — spelling options consistently does not replace typed pipelines, and vice versa.
 3. **DevCentr** recommends and configures; **FreeCLI** standardizes and builds companion tooling.
 4. Future topics include display vs transport decoupling, terminal protocol notes, TUI vs structured stdout, and speculative mixed-fonts research.
-5. **Plus Shell in D** — default `oso` mode; Nushell reproduced as `nu` compatibility baseline. See docs/modules/ROOT/pages/plush.adoc.
+5. **Plus Shell in D** — default `sos` mode; Nushell reproduced as `nu` compatibility baseline. See docs/modules/ROOT/pages/plush.adoc.
 6. **Env refresh / shell-host** — planned products so stale PATH is a non-issue (especially for Nushell users); see shell-host-and-env-refresh.
 
 ++++

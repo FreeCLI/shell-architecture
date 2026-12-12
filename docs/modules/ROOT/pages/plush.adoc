@@ -1,7 +1,7 @@
 = Plus Shell (Dlang runtime)
 :navtitle: Plus Shell
 :page-aliases: open-shell.adoc
-:description: FreeCLI structured shell in D — command `plush`; default `oso` syntax mode plus compatibility modes (nu, bash, …) reproduced from Nushell as baseline.
+:description: FreeCLI structured shell in D — command `plush`; default `sos` syntax mode plus compatibility modes (nu, bash, …) reproduced from Nushell as baseline.
 
 Write this so someone with no background can follow.
 
@@ -29,7 +29,7 @@ Companion repos unchanged: `shell-context`, `terminal` (shell-host), `prohelp`, 
 |===
 | Mode id | Role | Notes
 
-| *`oso`* (default)
+| *`sos`* (default)
 | Plus Shell native syntax + structured pipelines + FreeCLI display/context layers
 | **Product default.** Formatting and UX may diverge from Nushell where we improve clarity
 
@@ -50,13 +50,13 @@ Companion repos unchanged: `shell-context`, `terminal` (shell-host), `prohelp`, 
 | Later; avoid pretending one mode covers all POSIX dialects
 |===
 
-Session stores `$syntax-mode` (name TBD). Prompt token shows mode: grey `mode: oso` / `mode: nu` / `mode: bash`.
+Session stores `$syntax-mode` (name TBD). Prompt token shows mode: grey `mode: sos` / `mode: nu` / `mode: bash`.
 
 Swap: xref:shell-display-layers.adoc[display layers] — `Ctrl+PgUp`/`Ctrl+PgDn`, mode selector on `Ctrl+1`.
 
 == Default vs compatibility (critical)
 
-**Default `oso` mode is not “Nushell with patches.”**
+**Default `sos` mode is not “Nushell with patches.”**
 
 It is the syntax and rendering we own — informed by Nushell’s structured pipeline model but free to change:
 
@@ -80,15 +80,15 @@ Implement by porting/reproducing Nushell semantics in D against upstream fixture
 | Upstream test corpus / recorded sessions
 | Parity oracles (subset initially)
 
-| Plus Shell `oso` mode
+| Plus Shell `sos` mode
 | New tests; no requirement to match Nu output byte-for-byte
 
 | Display golden files
-| Separate per mode — `nu` mode tracks Nu; `oso` mode tracks FreeCLI spec
+| Separate per mode — `nu` mode tracks Nu; `sos` mode tracks FreeCLI spec
 |===
 
 Phase 0: document mode matrix + fixture layout in `plush/tests/parity/nu/`.
-Phase 1: minimal `oso` parser + pipeline + one builtin; stub `nu` mode parser fed by fixtures.
+Phase 1: minimal `sos` parser + pipeline + one builtin; stub `nu` mode parser fed by fixtures.
 Phase 2: context + layers in runtime (link xref:shell-display-layers.adoc[display layers]).
 
 == Dlang why

@@ -45,7 +45,7 @@ Not a popularity contest — a map for practitioners choosing or integrating she
 | Windows-native; cross-platform pwsh
 
 | Plus Shell (`plush`)
-| Default `oso` mode + compatibility (`nu`, `bash`, …)
+| Default `sos` mode + compatibility (`nu`, `bash`, …)
 | Dlang runtime — xref:plush.adoc[Plus Shell], xref:shell-display-layers.adoc[display layers]
 |===
 
@@ -105,7 +105,7 @@ Use these when xref:shell-keybindings.adoc[keybindings] or architecture docs ref
 == FreeCLI stance
 
 * **Recommend Nushell** for structured pipelines — xref:thesis.adoc[thesis]
-* **Plus Shell in D** — default oso syntax mode; Nushell as `nu` mode baseline; contribute upstream when generic
+* **Plus Shell in D** — default sos syntax mode; Nushell as `nu` mode baseline; contribute upstream when generic
 * **Certify CLIs** via SOS regardless of host shell
 
 == Related
