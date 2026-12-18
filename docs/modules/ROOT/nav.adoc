@@ -34,3 +34,4 @@
 ** xref:argv-as-execution-currency.adoc[Argv as execution currency]
 ** xref:host-identity-contract.adoc[Host identity as a contract]
 * xref:future.adoc[Future Topics]
+* xref:changelog.adoc[Changelog]

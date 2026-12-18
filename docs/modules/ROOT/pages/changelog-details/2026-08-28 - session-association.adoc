@@ -1,4 +1,8 @@
-= 2026-08-28 -- session association
+= 2026-08-28
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== Session association
 
 Added xref:session-association.adoc[session association] protocol sketch and expanded xref:open-terminal-host.adoc[open-terminal host] for multi-mode layouts.
 

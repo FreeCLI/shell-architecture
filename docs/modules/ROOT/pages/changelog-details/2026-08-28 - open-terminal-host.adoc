@@ -1,4 +1,8 @@
-= 2026-08-28 -- open-terminal host
+= 2026-08-28
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== open-terminal host
 
 Recorded the greenfield D terminal host plan and scaffold link.
 

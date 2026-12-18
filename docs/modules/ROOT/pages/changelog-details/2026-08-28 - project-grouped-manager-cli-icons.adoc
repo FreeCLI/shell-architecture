@@ -1,4 +1,8 @@
-= 2026-08-28 -- project-grouped manager and CLI app icons
+= 2026-08-28
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== Project-grouped manager and CLI app icons
 
 Added product sketches:
 

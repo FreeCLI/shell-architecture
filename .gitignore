@@ -14,8 +14,6 @@
 !scripts/**
 !docs/
 !docs/**
-!changelog-details/
-!changelog-details/**
 !.github/
 !.github/**
 !demos/
