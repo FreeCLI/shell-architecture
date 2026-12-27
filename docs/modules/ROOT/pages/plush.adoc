@@ -1,5 +1,5 @@
-= Plus Shell (Dlang runtime)
-:navtitle: Plus Shell
+= Plush Shell (Dlang runtime)
+:navtitle: Plush Shell
 :page-aliases: open-shell.adoc
 :description: FreeCLI structured shell in D — command `plush`; default `sos` syntax mode plus compatibility modes (nu, bash, …) reproduced from Nushell as baseline.
 
@@ -10,10 +10,10 @@ Write this so someone with no background can follow.
 FreeCLI previously documented *advocate Nushell, do not reinvent*.
 That stance applied while the gap was **standards and companion libraries**.
 
-The gap is now **session context, display layers, control plane, and syntax modes in one runtime** — large enough to ship **Plus Shell** as our shell in **Dlang**, with Nushell preserved as a **compatibility mode baseline**, not as the implementation host.
+The gap is now **session context, display layers, control plane, and syntax modes in one runtime** — large enough to ship **Plush Shell** as our shell in **Dlang**, with Nushell preserved as a **compatibility mode baseline**, not as the implementation host.
 
 Nushell (Rust) remains credited and recommended for users who want upstream Nu only.
-Plus Shell is for users who want FreeCLI layers, context chrome, and room to improve formatting without waiting on upstream.
+Plush Shell is for users who want FreeCLI layers, context chrome, and room to improve formatting without waiting on upstream.
 
 == Repository
 
@@ -30,7 +30,7 @@ Companion repos unchanged: `shell-context`, `terminal` (shell-host), `prohelp`, 
 | Mode id | Role | Notes
 
 | *`sos`* (default)
-| Plus Shell native syntax + structured pipelines + FreeCLI display/context layers
+| Plush Shell native syntax + structured pipelines + FreeCLI display/context layers
 | **Product default.** Formatting and UX may diverge from Nushell where we improve clarity
 
 | *`nu`*
@@ -80,7 +80,7 @@ Implement by porting/reproducing Nushell semantics in D against upstream fixture
 | Upstream test corpus / recorded sessions
 | Parity oracles (subset initially)
 
-| Plus Shell `sos` mode
+| Plush Shell `sos` mode
 | New tests; no requirement to match Nu output byte-for-byte
 
 | Display golden files
@@ -115,7 +115,7 @@ Rust remains fine for **nu-emit** C API and small native tools; the **shell REPL
 | Optional; shell-agnostic sibling — auto-detect help in xref:prohelp-gutter.adoc[prompt gutter] when installed (not bundled)
 
 | xref:thesis.adoc[Thesis]
-| Still true: separate transport from presentation — Plus Shell is how we ship that
+| Still true: separate transport from presentation — Plush Shell is how we ship that
 |===
 
 == Non-goals (v0)
