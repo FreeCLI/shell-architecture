@@ -6,6 +6,12 @@ All notable changes to `shell-architecture` are documented here.
 
 == 2026-12-27
 
+=== Companion executable icon references (`icon from-exe`), `֍` inline identity marker, and flush-left notice wrap
+
+* Updated xref:cli-app-icons.adoc[CLI app icons] to specify `icon from-exe="../App.exe" resource-index=0` (and `-help/json` exposure) so companion CLIs can reference a GUI executable's icon without embedding `.ico` into the CLI binary and colliding in Start Menu search results.
+* Removed the `◊` diamond placeholder rule: TTY output now opens with an unpainted blank line 1 and the right-facing Armenian eternity sign `֍` (`U+058D`, ASCII `::`) inline before optional icon and app name (`֍ <icon> <name>` or `֍ <name>`).
+* Updated xref:component-output-protocol.adoc[Component output protocol] to document flush-left wrapped `notice` blocks (no hanging indent).
+
 === Cross-platform font bundle, section-level vertical scale, and Component Output Protocol v1
 
 * Added xref:component-output-protocol.adoc[Component output protocol] specifying the dual-channel `stdout` + `FREECLI_UI_STREAM` JSONL v1 architecture (`section` with relative `scale`, priority-folding resizable `table`, `notice`, `text`) and post-write resize reflow, matching the v0 implementation in `FreeCLI/plush`.

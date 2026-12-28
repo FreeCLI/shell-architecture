@@ -130,16 +130,47 @@ Do **not** require SOS for icons to work. SOS remains the flag-syntax track (xre
 | Context tokens may eventually show the same icon next to app identity; defer wiring until context chrome needs it.
 |===
 
+== Referencing a Companion Executable's Icon (`icon from-exe`)
+
+Desktop suites such as DevCentr often ship a GUI application and a companion CLI side by side.
+Embedding the GUI app's `.ico` directly into the CLI binary creates duplicate icons in Windows Start Menu / Search results, making it hard for users to distinguish the desktop app from the CLI.
+
+To let a CLI display its companion app's icon in rich CLI output and terminal tab chrome **without embedding `.ico` into the CLI binary**, `help.kdl` supports `icon from-exe`:
+
+[source,kdl]
+----
+// Compact property form:
+icon from-exe="../Vibrato.exe" resource-index=0
+
+// Block form (with optional single-width classic-TTY glyph override):
+icon {
+    from-exe "../Vibrato.exe"
+    resource-index 0
+    glyph "V"
+}
+----
+
+* `from-exe` names the sibling executable (relative to `help.kdl`, or resolved by name on `PATH`) whose embedded icon resource represents the app.
+* `resource-index` selects the optional Win32 `RT_GROUP_ICON` index / resource ID (default `0`).
+* `-help/json` exposes this as `"icon":{"from_exe":"../Vibrato.exe","resource_index":0}` (alongside optional `"path"` and `"glyph"` keys) so `open-terminal` and DevCentr hosts can extract and cache the icon at runtime while keeping the CLI binary icon-free.
+
 == Inline CLI Help Identity Icons & Per-App Single-Glyph Font Strategy
 
-When a FreeCLI / prohelp-enabled CLI prints its blank-run welcome screen or help output on a TTY, it displays a **single-width icon immediately before the app name** (piped/non-TTY output omits it).
+When a FreeCLI / prohelp-enabled CLI prints its blank-run welcome screen or help output on a TTY, it opens with:
 
-* *Fallback placeholder:* If no icon is declared, prohelp prints the single-width wireframe diamond `◊` (U+25CA, Consolas-native, `Emoji=No`, ASCII `*`) and `prohelp check` emits an `info` note explaining how to wire `icon "assets/icon/app.svg"` (or `icon-glyph`) in `help.kdl`. Avoid double-width emoji (such as caution/warning triangles) in inline identity slots.
-* *Per-app single-glyph icon font (no shared font versioning):* Instead of installing and versioning a single shared icon font across every CLI package, each app can generate its **own single-character font** from `icon "assets/icon/app.svg"` (e.g., via Ibex / prohelp build tooling). At display time, a capable host loads that glyph for one cell, prints the icon, and immediately switches back to the previous font.
+. An unpainted **blank line 1** separating the screen cleanly from prior shell scrollback.
+. The consistent right-facing Armenian eternity sign **`֍`** (`U+058D`, Consolas-native, 1 column wide; ASCII fallback `::` via `PROHELP_ASCII=1`) as the **first character before the optional app icon and app name**:
+** `֍ <icon> <name>` when an icon is declared.
+** `֍ <name>` when no icon is declared — **never** print a placeholder diamond (`◊`). Avoid double-width emoji (such as caution/warning triangles) in inline identity slots.
+
+Piped and non-TTY output omits both the blank line 1 and `֍` / icon tokens.
+
+* *Authoritative example:* ProHelp ships its own `assets/icon/app.svg` referenced from `help.kdl`.
+* *Per-app single-glyph icon font (no shared font versioning):* Instead of installing and versioning a single shared icon font across every CLI package, each app can generate its **own single-character font** from `icon "assets/icon/app.svg"` or `icon from-exe` (e.g., via Ibex / prohelp build tooling). At display time, a capable host loads that glyph for one cell, prints the icon, and immediately switches back to the previous font.
 * *Terminal capability degradation ladder:*
-.. **`open-terminal` / dynamic font host:** loads the app's single-glyph icon font (or renders the SVG directly in one cell) and immediately restores the cell face.
+.. **`open-terminal` / dynamic font host:** loads the app's single-glyph icon font (or renders the SVG / extracted executable icon directly in one cell) and immediately restores the cell face.
 .. **Kitty Graphics / Sixel hosts:** places a 1-cell inline raster image in front of the app name where supported.
-.. **Classic terminals (Windows Terminal, ConHost, xterm):** falls back cleanly to the single-width `icon-glyph` or the generic `◊` placeholder.
+.. **Classic terminals (Windows Terminal, ConHost, xterm):** renders `֍ <icon-glyph> <name>` when `icon-glyph` is set, or cleanly `֍ <name>` when unset.
 
 == Non-goals
 

@@ -59,7 +59,7 @@ Each non-empty line in `FREECLI_UI_STREAM` is a standalone JSON object carrying 
 
 |`notice`
 |`tone` (`info` \| `ok` \| `warn` \| `err`), `text`, optional `links[]` (`label`, `url`)
-|Single-width semantic marker (`ⓘ` / `✓` / `!` / `✗`) with hanging-indent wrap and underlined Slate-Teal links.
+|Single-width semantic marker (`ⓘ` / `✓` / `!` / `✗`) with flush-left wrap (no hanging indent) and underlined Slate-Teal links.
 
 |`text`
 |`text`, `scale`
