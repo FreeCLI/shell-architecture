@@ -1,6 +1,5 @@
 = FreeCLI Basic, Extended, and Frontier
 :navtitle: Tiered Specs
-:page-aliases: sos-and-structured.adoc
 :description: How FreeCLI separates cross-shell portable CLI rules (Basic), capability-negotiated rich host protocols (Extended), and schema-first native shell features (Frontier) as strict supersets.
 :toc: preamble
 
