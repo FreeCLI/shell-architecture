@@ -1,12 +1,12 @@
 = Typography (terminal cell font)
 :navtitle: Typography
-:description: Curated default monospace for Plus Shell cells and prompt chrome — Consolas, with override and fallbacks.
+:description: Curated default monospace for Plush Shell cells and prompt chrome — Consolas, semantic multi-font output roles, and the Plush Calm 16-color scheme.
 
 Write this so someone with no background can follow.
 
 == Default (curated)
 
-Plus Shell's **default terminal / cell font** is **Consolas**.
+Plush Shell's **default terminal / cell font** is **Consolas**.
 
 This is a **curated product default**, not "whatever monospace the OS picks."
 Monospace must fit the visual language of non-monospace FreeCLI chrome — dew/host widgets, the context bar, and overlay TUIs — so the shell does not ship an arbitrary mono that fights that chrome.
@@ -41,15 +41,30 @@ font-family: "Consolas", "Cascadia Mono", "Courier New", monospace;
 
 Native hosts should mirror the same preference list when enumerating installed faces.
 
+== Semantic Multi-Font Output Roles (`SGR 10–19` / Rich Prose Spans)
+
+Classic VT terminals assume one fixed cell grid across the screen, so mixing proportional prose and monospace code inside a classic PTY breaks column addressing and reflow. To enable multi-font CLI help and shell outputs cleanly without breaking classic terminals:
+
+* *Tier 1 — Grid-safe monospace slots (`ECMA-48 SGR 10–19`):* Map `SGR 10` (default prose mono), `SGR 11` (technical command/flag mono, e.g. Consolas), `SGR 12` (lighter/condensed description mono), and `SGR 13` (app icon / single-glyph font slot) to metric-matched faces. Terminals that ignore `SGR 11–19` degrade silently with zero layout breakage.
+* *Tier 2 — Rich prose spans (`open-terminal` / `plush`-aware hosts):* Emit capability-gated semantic markers (aligned with protocols such as Kitty's `OSC 66` text sizing) so an aware host can render help prose paragraphs in a proportional UI font while keeping tables and command specs strictly aligned in monospace.
+
+== App-Controlled Output Background & `Plush Calm` 16-Color Scheme
+
+FreeCLI separates two intentional color modes:
+
+* *Themed mode (default):* Apps using prohelp emit a 5-tier white/grey neutral priority ladder with muted Sage Green (commands), Teal (flags), and Slate-Teal (links), and may paint an output surface background (`background "#RRGGBB"` in `help.kdl`; default `#0A0D12` dark / `#F8FAFC` light). Every line ends with `\033[K\033[0m` so control returns cleanly to the terminal and distinct command blocks stand out when scrolling up.
+* *User-palette 16-color mode (`PROHELP_COLOR_MODE=16`):* Strictly respects the user's configured 16-color terminal palette and background, emitting zero `48;2;` background overrides.
+* *Plush Calm default 16-color scheme:* The Plush Shell Windows Terminal fragment ships **Plush Calm** (`#0B0E12` background, `#CFD6DE` foreground, low-saturation Sage/Teal/Slate-Teal/Terracotta ANSI slots) as a gentler default when 16-color user mode is active.
+
 == What this is not
 
-* Not a dew **global** default for every app — only Plus Shell (and FreeCLI shell-host) theme / cell config
+* Not a dew **global** default for every app — only Plush Shell (and FreeCLI shell-host) theme / cell config
 * Not a requirement to ship font files
 * Not a ban on ligature-friendly developer fonts — those remain **user overrides**
 
 == Related
 
-* xref:plush.adoc[Plus Shell]
+* xref:plush.adoc[Plush Shell]
 * xref:shell-display-layers.adoc[Display and control layers]
 * xref:prompt-spatial-layout.adoc[Prompt spatial layout]
 * xref:host-chrome-negotiation.adoc[Host chrome negotiation]

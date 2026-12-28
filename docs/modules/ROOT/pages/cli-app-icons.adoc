@@ -28,8 +28,8 @@ Prefer **package-adjacent** assets next to help metadata:
 |===
 | Path (sketch) | Role
 
-| `help.sdl` (or `docs/help.sdl`, package root)
-| Canonical progressive-help schema (prohelp). Add optional icon pointer field.
+| `help.kdl` (preferred; legacy `help.sdl` still read)
+| Canonical progressive-help schema (prohelp). Supports optional `icon` and `icon-glyph` fields.
 
 | `assets/icon/` or `assets/app-icon/`
 | Dedicated icon tree beside help (recommended default directory).
@@ -115,7 +115,7 @@ Do **not** require SOS for icons to work. SOS remains the flag-syntax track (xre
 | Piece | Relationship
 
 | **prohelp**
-| Owns `help.sdl` authoring; natural home for `app.icon`. Shell-agnostic; not bundled into Plus Shell.
+| Owns `help.kdl` authoring (`icon`, `icon-glyph`, `background`). Shell-agnostic; not bundled into Plush Shell.
 
 | **SOS**
 | Flag/options clarity track; optional future certification checkbox for icons -- do not conflate with structured shells.
@@ -129,6 +129,17 @@ Do **not** require SOS for icons to work. SOS remains the flag-syntax track (xre
 | **Persistent shell context**
 | Context tokens may eventually show the same icon next to app identity; defer wiring until context chrome needs it.
 |===
+
+== Inline CLI Help Identity Icons & Per-App Single-Glyph Font Strategy
+
+When a FreeCLI / prohelp-enabled CLI prints its blank-run welcome screen or help output on a TTY, it displays a **single-width icon immediately before the app name** (piped/non-TTY output omits it).
+
+* *Fallback placeholder:* If no icon is declared, prohelp prints the single-width wireframe diamond `◊` (U+25CA, Consolas-native, `Emoji=No`, ASCII `*`) and `prohelp check` emits an `info` note explaining how to wire `icon "assets/icon/app.svg"` (or `icon-glyph`) in `help.kdl`. Avoid double-width emoji (such as caution/warning triangles) in inline identity slots.
+* *Per-app single-glyph icon font (no shared font versioning):* Instead of installing and versioning a single shared icon font across every CLI package, each app can generate its **own single-character font** from `icon "assets/icon/app.svg"` (e.g., via Ibex / prohelp build tooling). At display time, a capable host loads that glyph for one cell, prints the icon, and immediately switches back to the previous font.
+* *Terminal capability degradation ladder:*
+.. **`open-terminal` / dynamic font host:** loads the app's single-glyph icon font (or renders the SVG directly in one cell) and immediately restores the cell face.
+.. **Kitty Graphics / Sixel hosts:** places a 1-cell inline raster image in front of the app name where supported.
+.. **Classic terminals (Windows Terminal, ConHost, xterm):** falls back cleanly to the single-width `icon-glyph` or the generic `◊` placeholder.
 
 == Non-goals
 
