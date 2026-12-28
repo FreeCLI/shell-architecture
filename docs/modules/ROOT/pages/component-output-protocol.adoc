@@ -1,6 +1,6 @@
-= Component output protocol (dual-channel UI stream)
+= Component output protocol (FreeCLI Extended 1.0.0)
 :navtitle: Component Output Protocol
-:description: Dual-channel FreeCLI Component Output Protocol v1 — honest plain stdout alongside typed JSONL UI blocks (scaled sections, priority-folding resizable tables, notices, and text) with live post-write resize reflow.
+:description: FreeCLI Extended 1.0.0 dual-channel Component Output Protocol v1 — honest plain stdout alongside typed JSONL UI blocks (scaled sections, priority-folding resizable tables, notices, and text) with live post-write resize reflow.
 :page-audience: builders
 :page-usage-context: architecture
 :page-orig-author: Ryan Johnson

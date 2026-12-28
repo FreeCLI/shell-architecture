@@ -1,18 +1,39 @@
-= SOS and structured shells
+= FreeCLI Basic, Extended, and Frontier
+:navtitle: Tiered Specs
+:page-aliases: sos-and-structured.adoc
+:description: How FreeCLI separates cross-shell portable CLI rules (Basic), capability-negotiated rich host protocols (Extended), and schema-first native shell features (Frontier) as strict supersets.
 :toc: preamble
 
-== Two layers
+== Three nested tiers (proper supersets)
 
-**SOS** (Standardized Operations Syntax), developed in https://github.com/openshellorg/docs[docs], addresses *how flags and options are spelled and discovered* — clarity and consistency at the CLI surface.
+FreeCLI previously grouped CLI flag syntax under **SOS** (*Standard Operating Syntax*).
+As **Plush Shell** (`plush`) and dual-channel UI protocols matured, keeping legacy-safe rules and future-oriented shell features under one name created contradictions.
 
-**Structured shells** address *how data moves between programs* — typed pipelines instead of scraping stdout text.
+FreeCLI now organizes its specifications as three **proper supersets** (`Basic ⊂ Extended ⊂ Frontier`), each with independent SemVer and a pinned **Target Shell & Terminal Matrix**:
 
-These are complementary:
+[cols="1,1,3",options="header"]
+|===
+| Tier | Short / Metadata | Scope
 
-* A SOS-compliant tool can still emit byte streams for maximum portability.
-* A Nushell-tailored tool can still adopt SOS flag conventions for human-friendly options.
-* Neither replaces the other.
+| **FreeCLI Basic 1.0.0**
+| `FC-B` / `+fcli-basic.1.0`
+| Cross-shell portable baseline (legacy name: *SOS*). Runs cleanly across `bash 5.x`, `zsh 5.9+`, `pwsh 7.x`, `PowerShell 5.1` (UTF-8 caveat), `cmd`, `fish 3+`, `nu 0.100+`, and `plush 0.5+`. Covers `NS-15`, `CD-*`, `CH-*`, `CO-*`, `TE-*`, and Config Lifecycle.
 
-== Certification vs host requirement
+| **FreeCLI Extended 1.0.0**
+| `FC-E` / `+fcli-ext.1.0`
+| Strict superset of Basic. Adds capability-negotiated rich host protocols — notably xref:component-output-protocol.adoc[Component Output Protocol (`FREECLI_UI_PROTOCOL=1`)], live resize reflow, OSC 8 hyperlinks, TrueColor, and `terminal-gui-prompts`. Zero breakage in Basic shells or pipes.
 
-SOS certification remains FreeCLI's flag-syntax track. Requiring Nushell (via `nu-require` or equivalent) is a separate, optional product decision for tools that need structured pipelines. Mixing the two is encouraged when it helps users; conflating them is not.
+| **FreeCLI Frontier 0.1.0**
+| `FC-F` / `+fcli-frontier.0.1`
+| Strict superset of Extended (for CLI tools: schema-first `--help/json`, typed AST/channels) plus the unconstrained native shell spec for xref:plush.adoc[Plush Shell] (`IL-*` input language, preserved quotes, first-class `?` help, records/lists, and `->` pipelines with explicit lowering back to Basic).
+|===
+
+Optional add-on tracks cover domain-specific tools: **FreeCLI Shims 1.0.0** (`SH-*`) and **FreeCLI Service 1.0.0** (`SM-*`).
+
+== Complementary layers in practice
+
+* A **Basic** CLI tool runs honestly everywhere with clean byte streams and predictable argv.
+* Adding **Extended** (like `FREECLI_UI_PROTOCOL=1`) upgrades rendering on aware TTY hosts without changing piped output.
+* A **Frontier** shell like `plush` gives humans typed pipelines, schema hints, and input localization while lowering cleanly to Basic argv whenever it invokes an external tool.
+
+See xref:freecli::standard-intro.adoc[FreeCLI Specification Architecture] and xref:freecli::frontier.adoc[FreeCLI Frontier].

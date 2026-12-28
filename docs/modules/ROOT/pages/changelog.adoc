@@ -6,6 +6,12 @@ All notable changes to `shell-architecture` are documented here.
 
 == 2026-12-27
 
+=== Tiered spec architecture: FreeCLI Basic, Extended, and Frontier
+
+* Retitled xref:sos-and-structured.adoc[FreeCLI Basic, Extended, and Frontier] to replace the overloaded `SOS` umbrella with three proper supersets (`Basic ⊂ Extended ⊂ Frontier`).
+* Identified xref:component-output-protocol.adoc[Component output protocol] explicitly as **FreeCLI Extended 1.0.0**.
+* Updated xref:plush.adoc[Plush Shell], xref:stance.adoc[Stance], xref:thesis.adoc[Thesis], and xref:index.adoc[Shell Architecture index] to use `frontier` as Plush's default mode (with `basic`, `nu`, and `bash` compatibility modes).
+
 === Companion executable icon references (`icon from-exe`), `֍` inline identity marker, and flush-left notice wrap
 
 * Updated xref:cli-app-icons.adoc[CLI app icons] to specify `icon from-exe="../App.exe" resource-index=0` (and `-help/json` exposure) so companion CLIs can reference a GUI executable's icon without embedding `.ico` into the CLI binary and colliding in Start Menu search results.

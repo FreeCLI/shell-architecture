@@ -12,7 +12,7 @@ Structured shells pass typed tables/records through the pipeline. The shell rend
 * PowerShell pioneered object streams.
 * **Nushell** is the Unix-centric, cross-platform implementation we endorse.
 
-FreeCLI's job is not to ship a new shell language. It is to **advocate**, **document**, and **tool** around that model (and certify CLI flag hygiene via SOS).
+FreeCLI advocates, documents, and tools around that model — certifying cross-shell CLI tools (**FreeCLI Basic**), defining capability-negotiated rich host protocols (**FreeCLI Extended**), and shipping xref:plush.adoc[Plush Shell] as our **FreeCLI Frontier** reference runtime (see xref:stance.adoc[Stance]).
 
 == Terminal-protocol fix (orthogonal)
 
