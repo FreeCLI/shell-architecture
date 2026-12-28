@@ -12,8 +12,8 @@ Stale PATH and other environment variables after installs are a chronic shell an
 |===
 | Repo | Role
 
-| `FreeCLI/env-refresh` (planned)
-| CLI + Nushell module — working refresh command
+| `FreeCLI/reload` (shipped)
+| Cross-shell environment & `PATH` reloader (`reload` and `env reload`) superseding Chocolatey `refreshenv` (formerly planned as `env-refresh`). Bundled in `FreeCLI/plush` (in-process built-in) and DevCentr (`dev-centr/devhome`, registered as `helpersd` Helper `env-reload`).
 
 | `FreeCLI/terminal` (fork of link:https://github.com/microsoft/terminal[microsoft/terminal])
 | **shell-host** product base — Windows Terminal fork where we add env-health chrome and inject UX. Local clone: `Z:\code\github.com\openshellorg\.forks\terminal`
@@ -46,18 +46,30 @@ Practitioner background (Dev-Centr general-knowledge): https://github.com/dev-ce
 
 See xref:division-of-labor.adoc[Division of Labor].
 
-== A. Planned product: `env-refresh`
+== A. Shipped product: `reload` (`env reload`)
 
-Repository (planned): `FreeCLI/env-refresh`
+Repository: link:https://github.com/FreeCLI/reload[`FreeCLI/reload`] (formerly planned as `env-refresh`).
 
-=== Goals
+=== Goals & Implementation
 
-* One reliable command that reloads PATH and other system/user environment variables into the **current** process — and actually works.
-* **Nushell as primary interactive target** — ship a Nu module; document `$env` updates clearly.
-* Thin wrappers or documented aliases for PowerShell, bash/zsh, fish, and cmd so users can type something short (`env-refresh` or a blessed alias) in whichever shell they are in.
-* Explicitly **supersede reliance on Chocolatey `refreshenv`**.
-* Exit codes and **Nu-friendly structured output** (for example JSONL via patterns aligned with `nu-emit`) so host apps can confirm success and which keys changed.
+* One reliable command (`reload`, plus `env reload` via shell wrapper) that reloads Machine, User, and Volatile environment variables and `PATH` into the **current** process — zero `wmic`, direct Win32 Unicode Registry APIs (`RegOpenKeyExW`, `RegEnumValueW`, `ExpandEnvironmentStringsW`).
+* **Bundled everywhere it matters:**
+  ** Native in-process built-in in link:https://github.com/FreeCLI/plush[`FreeCLI/plush`] (`reload` and `env reload` mutate `plush`'s process env directly and emit FreeCLI Component Output v1 blocks).
+  ** Bundled with DevCentr (`dev-centr/devhome`) and registered as the `env-reload` Helper in `helpersd` (implementing DevCentr Helper Probe Contract v1.0: `compat --json`, `verify --json`, `status --json`).
+* **Multi-shell wrappers** (`reload wrapper install`): PowerShell (`wrapper.pwsh.ps1`, with read-only uutils `coreutils` `PSConsoleHostReadLine` interop so `env reload` routes to `reload` while all other `env` calls pass through), Nushell (`wrapper.nu`), bash/zsh, fish, and `cmd.exe` (zero `wmic`).
+* Explicitly **supersedes Chocolatey `refreshenv`**.
+* Recovers User `PATH` entries dropped by Windows Explorer's 2047/4094-char truncation bug and preserves active session-only variables (`VIRTUAL_ENV`, `SSH_AUTH_SOCK`, `BW_SESSION`, `WT_SESSION`, etc.) unless `--clean` is passed.
+* Exit codes and structured JSON output (`reload --json`, `reload --emit=json`, `reload status --json`) so host apps can confirm success and which keys changed.
 * Document the second layer honestly: refreshing the shell does not automatically refresh a parent IDE; hosts must reload their own block or inject into each session.
+
+== Shared Helper Storage Schema & Surface-Filtered Managers
+
+FreeCLI and DevCentr share one canonical Helper registry & verification state store (`%LOCALAPPDATA%\DevCentr\helpers\`: `live-status.json`, `attestations.json`, `compat-log.jsonl`) rather than maintaining two competing helper managers or duplicate state files.
+
+Each helper entry carries a `surfaces` array (for example `["devcentr"]` or `["devcentr", "freecli"]`):
+
+* **DevCentr (`DevHome`)** exposes the full developer workstation helper catalog (git hooks, hive watch, install coordinator, frame watch, and cross-surface shell helpers).
+* **FreeCLI Manager** (future standalone GUI or TUI inside `plush` / `shell-framework`) reads the exact same `live-status.json` schema and filters to `surfaces` containing `"freecli"` (such as `env-reload` and `explorer-path-fix`), keeping both UIs focused with zero duplicated probe logic or state.
 
 === Non-goals (v1)
 
