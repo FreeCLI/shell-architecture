@@ -4,6 +4,15 @@
 
 All notable changes to `shell-architecture` are documented here.
 
+== 2026-12-27
+
+=== Cross-platform font bundle, section-level vertical scale, and Component Output Protocol v1
+
+* Added xref:component-output-protocol.adoc[Component output protocol] specifying the dual-channel `stdout` + `FREECLI_UI_STREAM` JSONL v1 architecture (`section` with relative `scale`, priority-folding resizable `table`, `notice`, `text`) and post-write resize reflow, matching the v0 implementation in `FreeCLI/plush`.
+* Added themed Mermaid SVG diagram `dual-channel-component-output.svg` / `.host.svg` to `scripts/build-diagrams.mjs`.
+* Expanded xref:typography.adoc[Typography] with DevCentr's SIL OFL-1.1 shipped font options (**Cascadia Mono**, **JetBrains Mono**, **IBM Plex Mono**, **Source Code Pro**, plus optional UI sans faces) covering both installed (Ibex per-user font packs) and standalone/portable apps (process-private loading vs. external classic terminal fallback), plus section-level vertical zoom (`scale` `[0.75, 2.0]`).
+* Fixed remaining `Plus Shell` label in `nav.adoc` and `typography.adoc` and cross-linked the new protocol from `command-channels.adoc`, `host-native-widgets.adoc`, `open-terminal-host.adoc`, and `plush.adoc`.
+
 == 2026-12-12
 
 === OSO names become SOS

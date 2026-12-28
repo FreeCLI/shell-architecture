@@ -51,6 +51,7 @@ That library is the **narrow precursor**:
 
 * *Today:* fixed prompt kinds (confirm / text) → OS dialog or TTY fallback
 * *Here:* open-ended **widget types** on a host channel (picker, editor, upload, app chrome strip, …)
+* *Output blocks:* for passive/reflowable structured command outputs (scaled sections, resizable tables, notices), see xref:component-output-protocol.adoc[Component output protocol].
 
 Treat terminal-gui-prompts as a **compatible fallback and early adopter path** for simple dialogs, not as the whole product.
 When a capable Plus Shell / `FreeCLI/terminal` host is present, the same toolkit should prefer the **host widget channel**; otherwise fall back to terminal-gui-prompts, a TUI, or a classic terminal prompt.

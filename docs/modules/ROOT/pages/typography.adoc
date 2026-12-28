@@ -18,7 +18,7 @@ Monospace must fit the visual language of non-monospace FreeCLI chrome — dew/h
 
 Users (and host chrome) **may override** the cell font:
 
-* User setting in Plus Shell config (placeholder: `font.monospace`)
+* User setting in Plush Shell config (placeholder: `font.monospace`)
 * Parent terminal / host profile when the host owns the cell face
 
 Curated default is not a locked face. Document overrides next to the setting so agents and humans know Consolas is the ship default, not a hard requirement.
@@ -40,6 +40,68 @@ font-family: "Consolas", "Cascadia Mono", "Courier New", monospace;
 ----
 
 Native hosts should mirror the same preference list when enumerating installed faces.
+
+== Cross-Platform Shipped Font Bundle (Installed vs. Standalone)
+
+FreeCLI keeps **Consolas** as the zero-bundle Windows system default, while aligning optional redistributable fonts with DevCentr's canonical SIL OFL-1.1 typeface catalog (`dev-centr/agent-rules/catalogs/project-typefaces.kdl`).
+
+[cols="1,2,2",options="header"]
+|===
+|Role |Shipped OFL-1.1 options |Notes
+
+|Monospace (terminal / tables / specs)
+|**Cascadia Mono**, **JetBrains Mono**, **IBM Plex Mono**, **Source Code Pro**
+|Cascadia Mono is DevCentr's default terminal mono; all four are SIL OFL-1.1 and freely redistributable alongside Consolas (system-only).
+
+|Proportional UI / prose (optional rich hosts)
+|**DM Sans**, **Inter**, **Source Sans 3**, **IBM Plex Sans**, **Plus Jakarta Sans**
+|Used by `open-terminal` prose spans, host chrome, and Webview Run Surface — never required for classic VT grids.
+|===
+
+Because an app may be either **installed** or **run standalone/portable**, typography ships through two matching paths:
+
+* *Installed apps (Ibex versioned per-user font pack, zero UAC):*
+** Windows: `%LOCALAPPDATA%\Microsoft\Windows\Fonts` + `HKCU\Software\Microsoft\Windows NT\CurrentVersion\Fonts` + `WM_FONTCHANGE`, referenced by the Windows Terminal fragment and `open-terminal` config.
+** macOS: `~/Library/Fonts/`.
+** Linux / FreeBSD: `~/.local/share/fonts/freecli/` followed by `fc-cache -f`.
+* *Standalone / portable apps:*
+** *Owned GUI & terminal hosts (`open-terminal`, `dew`/`vello-d` apps, Webview Run Surface):* embed OFL `.ttf`/`.woff2` assets or load from a sidecar `./fonts/` folder privately for the process lifetime — zero OS mutation, 100% consistent rendering:
+*** Windows: `AddFontMemResourceEx` / `AddFontResourceExW(..., FR_PRIVATE)` / DirectWrite `IDWriteInMemoryFontFileLoader`
+*** macOS: `CTFontManagerRegisterFontsForURL(..., kCTFontManagerScopeProcess)`
+*** Linux / FreeBSD: `FcConfigAppFontAddFile` (fontconfig app-private set)
+*** Webview: self-hosted `@font-face`
+** *Standalone CLI running inside an external classic terminal:* a child CLI process cannot inject fonts into a running parent terminal emulator (Windows Terminal, xterm, Alacritty). In that case, negotiate with `open-terminal` when present, offer an explicit opt-in per-user installer (`plush font install <face>` or DevCentr `FontBrowser`), and fall back cleanly through `Consolas → Cascadia Mono → JetBrains Mono → Courier New → monospace`.
+
+== Section-Level Vertical Scale / Zoom Factor
+
+Full inline mixed-height typography (as in Kitty's `OSC 66` cell-spanning text sizing) introduces complex baseline alignment, line-height, and column-reflow rules inside terminal scrollback. As a pragmatic middle ground that does not block richer inline sizing later, FreeCLI defines a **section-level vertical scale factor** (`scale` float, clamped to `[0.75, 2.0]`, default `1.0`) attached to each appended vertical block:
+
+[cols="1,1,2",options="header"]
+|===
+|Scale |Role |Typical usage
+
+|`1.25–1.35`
+|Hero / title section
+|Command introductions, `ui demo` header
+
+|`1.15`
+|Section lead
+|Directory heading in `ls`, sub-panel headers
+
+|`1.00`
+|Baseline body / table
+|Primary structured tables, prose, command specs
+
+|`0.85`
+|Footer / metadata
+|Secondary hints, quiet provenance strips
+|===
+
+Progressive rendering ladder:
+
+. *GPU / rich hosts (`open-terminal`, Webview Run Surface):* scale the whole vertical section's font size and line metrics via `basePx * scale` (or CSS `calc(var(--base-size) * var(--section-scale))`).
+. *`OSC 66`-capable VT hosts (optional bridge):* emit whole-line `OSC 66` scaling for section headers only, leaving mixed-height inline runs unused.
+. *Classic VT / Windows Terminal (`plush` today):* preserve the relative `scale` value in the component store while degrading visually to ProHelp's 5-tier neutral ladder, bold weight, and vertical breathing room (with a subtle `[1.35x]` tag on non-baseline sections).
 
 == Semantic Multi-Font Output Roles (`SGR 10–19` / Rich Prose Spans)
 
@@ -64,6 +126,8 @@ FreeCLI separates two intentional color modes:
 
 == Related
 
+* xref:component-output-protocol.adoc[Component output protocol] — dual-channel `stdout` + structured `section`/`scale`/`table` blocks
+* xref:open-terminal-host.adoc[open-terminal host] — greenfield D GPU terminal host
 * xref:plush.adoc[Plush Shell]
 * xref:shell-display-layers.adoc[Display and control layers]
 * xref:prompt-spatial-layout.adoc[Prompt spatial layout]

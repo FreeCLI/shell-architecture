@@ -1,0 +1,18 @@
+%%{init: {"htmlLabels": false, "flowchart": {"htmlLabels": false, "wrappingWidth": 200}, "theme": "base"}}%%
+flowchart LR
+  CLI["CLI or built-in\n(ls, ui demo, prohelp)"]
+  PIPE["Channel 1: stdout\n(plain / ANSI text)"]
+  PIPED["Pipes, redirects,\nscripts & AI agents"]
+  STREAM["Channel 2: FREECLI_UI_STREAM\n(JSONL v1: section/scale,\ntable, notice, text)"]
+  STORE["Plush Shell\nComponent Store"]
+  VT["Classic VT / WT\n(live resize reflow,\ncolumn priority folding)"]
+  GPU["open-terminal GPU\n(Vello section zoom,\nprivate OFL fonts)"]
+  WEB["Webview Run Surface\n(ops.jsonl DOM zones)"]
+
+  CLI --> PIPE
+  PIPE --> PIPED
+  CLI -. "interactive TTY only" .-> STREAM
+  STREAM --> STORE
+  STORE --> VT
+  STORE --> GPU
+  STORE --> WEB

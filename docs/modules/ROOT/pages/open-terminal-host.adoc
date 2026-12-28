@@ -76,8 +76,10 @@ Closest cousins (different products): `Desktop-Tooling/activity-map-shell` and `
 | Index / standalone chrome app-kit as it grows
 
 | Consolas
-| Curated cell font (xref:typography.adoc[typography])
+| Curated cell font (xref:typography.adoc[typography]; optional OFL shipped bundle + section-level zoom)
 |===
+
+Rich structured command blocks (scaled sections, priority-folding resizable tables, notices) are defined in xref:component-output-protocol.adoc[Component output protocol].
 
 == Readiness (2026-08-28)
 

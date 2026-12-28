@@ -133,6 +133,7 @@ Users and host chrome may override; see xref:typography.adoc[typography] for fal
 
 == Related
 
+* xref:component-output-protocol.adoc[Component output protocol]
 * xref:shell-display-layers.adoc[Display and control layers]
 * xref:prohelp-gutter.adoc[Prohelp and prompt gutter]
 * xref:persistent-shell-context.adoc[Persistent shell context]

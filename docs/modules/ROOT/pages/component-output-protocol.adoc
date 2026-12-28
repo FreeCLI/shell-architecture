@@ -1,0 +1,105 @@
+= Component output protocol (dual-channel UI stream)
+:navtitle: Component Output Protocol
+:description: Dual-channel FreeCLI Component Output Protocol v1 — honest plain stdout alongside typed JSONL UI blocks (scaled sections, priority-folding resizable tables, notices, and text) with live post-write resize reflow.
+:page-audience: builders
+:page-usage-context: architecture
+:page-orig-author: Ryan Johnson
+:page-orig-author-github: AMDphreak
+:page-last-author: Ryan Johnson
+:page-last-author-github: AMDphreak
+
+== Why a clean break from raw text streams
+
+Classic terminals conflate **transport** and **presentation**: once a command writes a table to `stdout`, its columns are frozen into spaces and newlines forever.
+Resizing the terminal window wraps old rows mid-line instead of reflowing them, and mixing decorative ANSI escapes into `stdout` forces scripts and AI agents to strip formatting back out.
+
+FreeCLI resolves this with a **dual-channel output architecture** — a clean break from byte-stream-only shells without breaking POSIX pipes:
+
+* *Channel 1 (`stdout`):* carries honest, plain (or classic VT) text for pipes, redirects, legacy shells, scripts, and AI agents.
+* *Channel 2 (`FREECLI_UI_STREAM`):* carries typed, append-only **JSONL v1 component blocks** consumed by an aware shell or host (`plush`, `open-terminal`, or Webview Run Surface).
+
+Because the host stores the structured blocks per command, it can **re-layout and resize tables after the command exits**, render section-level zoom factors on GPU hosts, and preserve clean plain fallback (`ui raw`) or raw JSONL inspection (`ui json`) on demand.
+
+image::dual-channel-component-output.svg["Dual-channel stdout and FreeCLI Component Output routing into Plush Shell, open-terminal, and Webview Run Surface"]
+
+== Capability negotiation (TTY only)
+
+An aware shell advertises support **only for interactive TTY children**.
+When output is piped or redirected, none of these variables are set and child commands write plain `stdout` untouched.
+
+[cols="1,2",options="header"]
+|===
+|Environment variable |Meaning
+
+|`FREECLI_UI_PROTOCOL`
+|Protocol version supported by the host (`1`).
+
+|`FREECLI_UI_STREAM`
+|Per-command temp JSONL file path created by the shell; parsed after child exit (or streamed in future hosts) and cleaned up automatically.
+
+|`FREECLI_UI_COLS`
+|Current interactive viewport width in columns at launch.
+|===
+
+== Wire format (`v: 1`, JSONL)
+
+Each non-empty line in `FREECLI_UI_STREAM` is a standalone JSON object carrying `"v": 1` and `"type"` (alias `"op"`), plus an optional vertical block `"scale"` float clamped to `[0.75, 2.0]` (see xref:typography.adoc[Typography — Section-Level Vertical Scale]).
+
+[cols="1,2,2",options="header"]
+|===
+|Block type |Fields |Behavior
+
+|`section`
+|`title`, `subtitle`, `tone`, `scale`
+|Vertical block header declaring relative zoom (`1.25–1.35` hero, `1.15` lead, `1.0` baseline, `0.85` footer).
+
+|`table`
+|`columns[]` (`key`, `label`, `align`, `priority` `1..4`), `rows[][]` (or object rows), optional `styles[][]`, `scale`
+|Priority-aware resizable table. Width reflow keeps `priority: 1` columns visible, folds highest-numbered priority columns first when narrow, truncates cleanly with `…`, aligns `"right"` columns, and emits a quiet `ⓘ N columns hidden at W cols` hint.
+
+|`notice`
+|`tone` (`info` \| `ok` \| `warn` \| `err`), `text`, optional `links[]` (`label`, `url`)
+|Single-width semantic marker (`ⓘ` / `✓` / `!` / `✗`) with hanging-indent wrap and underlined Slate-Teal links.
+
+|`text`
+|`text`, `scale`
+|Wrapped prose paragraph honoring the block's vertical scale tier.
+|===
+
+Example payload:
+
+[source,json]
+----
+{"v":1,"type":"section","scale":1.35,"title":"FreeCLI Component Output","subtitle":"Resize this window to watch columns reflow live"}
+{"v":1,"type":"table","columns":[{"key":"name","label":"Name","align":"left","priority":1},{"key":"size","label":"Size","align":"right","priority":2},{"key":"modified","label":"Modified","align":"left","priority":3},{"key":"type","label":"Type","align":"left","priority":4}],"rows":[["src/","-","2026-12-27 18:40","dir"],["plush.exe","4.2 MB","2026-12-27 18:42","exec"]],"styles":[["dir","num","muted","muted"],["exec","num","muted","muted"]]}
+{"v":1,"type":"notice","tone":"info","text":"Pipes still receive honest plain stdout."}
+----
+
+== Post-write resize reflow
+
+Hosts retain recent `ComponentOutput` entries in a bounded session store:
+
+. Every rendered visible line obeys `displayWidth(line) <= max(19, width - 1)` so terminals never insert unintended soft wraps.
+. When the terminal viewport width changes while the most recent command output is a component block (and still fits inside the active viewport), the host clears back to that block's top row, re-renders at the new column width (showing or folding lower-priority columns automatically), and redraws the prompt divider and preamble cleanly.
+. If the block has already scrolled out of the viewport, scrollback is left untouched; users can always run `ui reflow` to re-emit the last component output at the current width.
+
+== Reference implementation (`FreeCLI/plush`)
+
+Plush Shell ships a working v0 implementation in `source/plush/components.d`:
+
+* `ls` (bare, `-a`, `-l`, `-la`, `-al`, plus optional single path) emits a scaled `section` + 4-priority resizable `table`; any extra flag (`--help`, `-R`, `--color=...`) delegates transparently to external `ls`.
+* `ui demo` — multi-section showcase (`1.35×` hero, 5-column resizable table, info `notice`, `0.85×` footer).
+* `ui reflow` — re-renders the last captured component output at the current width.
+* `ui raw` — prints the ANSI-free plain/TSV fallback.
+* `ui json` — dumps the canonical `v: 1` JSONL stream.
+* `ui history` — lists captured component outputs in a resizable table.
+
+== Related
+
+* xref:command-channels.adoc[Command channels] — per-command `stdout` / `stderr` / structured channel capture and retro-interactivity
+* xref:host-native-widgets.adoc[Host native widgets] — interactive hover overlays and stacked app chrome
+* xref:shell-display-layers.adoc[Display and control layers] — keeping ephemeral chrome off `stdout`
+* xref:webview-run-surface.adoc[Webview run surface] — HTML zone rendering over append-only `ops.jsonl`
+* xref:typography.adoc[Typography] — shipped OFL font options and section-level vertical scale
+* xref:open-terminal-host.adoc[open-terminal host] — greenfield D GPU terminal host
+* xref:plush.adoc[Plush Shell] — D reference runtime
