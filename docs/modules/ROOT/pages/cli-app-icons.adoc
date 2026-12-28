@@ -159,11 +159,11 @@ icon {
 When a FreeCLI / prohelp-enabled CLI prints its blank-run welcome screen or help output on a TTY, it opens with:
 
 . An unpainted **blank line 1** separating the screen cleanly from prior shell scrollback.
-. The consistent right-facing Armenian eternity sign **`֍`** (`U+058D`, Consolas-native, 1 column wide; ASCII fallback `::` via `PROHELP_ASCII=1`) as the **first character before the optional app icon and app name**:
-** `֍ <icon> <name>` when an icon is declared.
-** `֍ <name>` when no icon is declared — **never** print a placeholder diamond (`◊`). Avoid double-width emoji (such as caution/warning triangles) in inline identity slots.
+. The consistent right-facing Armenian eternity sign **`֍`** (`U+058D`, Consolas-native, 1 column wide; ASCII fallback `::` via `PROHELP_ASCII=1`) as the **first character before the optional app icon and app name**, with two spaces after `֍` and after any inline icon so slightly wide glyphs never crowd neighboring letters:
+** `֍  <icon>  <name>` when an icon is declared.
+** `֍  <name>` when no icon is declared — **never** print a placeholder diamond (`◊`). Avoid double-width emoji (such as caution/warning triangles) in inline identity slots.
 
-Piped and non-TTY output omits both the blank line 1 and `֍` / icon tokens.
+TTY outputs also finish with an unpainted trailing blank line before the next shell prompt; piped and non-TTY output omits the blank lines and `֍` / icon tokens.
 
 * *Authoritative example:* ProHelp ships its own `assets/icon/app.svg` referenced from `help.kdl`.
 * *Per-app single-glyph icon font (no shared font versioning):* Instead of installing and versioning a single shared icon font across every CLI package, each app can generate its **own single-character font** from `icon "assets/icon/app.svg"` or `icon from-exe` (e.g., via Ibex / prohelp build tooling). At display time, a capable host loads that glyph for one cell, prints the icon, and immediately switches back to the previous font.
