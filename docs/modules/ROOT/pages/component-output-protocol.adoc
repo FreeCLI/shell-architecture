@@ -62,8 +62,12 @@ Each non-empty line in `FREECLI_UI_STREAM` is a standalone JSON object carrying 
 |Single-width semantic marker (`ⓘ` / `✓` / `!` / `✗`) with flush-left wrap (no hanging indent) and underlined Slate-Teal links.
 
 |`text`
-|`text`, `scale`
+|`text`, `scale`, `bg`
 |Wrapped prose paragraph honoring the block's vertical scale tier.
+
+|`surface`
+|`background` (alias `bg`)
+|Optional metadata record declaring a `#RRGGBB` output surface background for the stream. Emitted by hosts **only** in greater-than-16-color modes (`256`-color indices `16..255` and TrueColor `48;2;...`); auto-adapted on light themes and ignored in 16-color mode. Individual blocks may also set optional `bg` / `background` to override the stream surface.
 |===
 
 Example payload:
